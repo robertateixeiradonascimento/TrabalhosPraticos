@@ -34,7 +34,7 @@ public abstract class Produto{
     public void setPreco(double preco){
         this.preco = preco;
     }
-    protected  void setEstoque(int estoque){
+    public void setEstoque(int estoque){
         this.estoque = estoque;
     }
 
