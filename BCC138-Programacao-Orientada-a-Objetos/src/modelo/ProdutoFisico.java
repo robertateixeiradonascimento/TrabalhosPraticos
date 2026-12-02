@@ -21,6 +21,9 @@ public class ProdutoFisico extends Produto{
 
     @Override
     public void reduzirEstoque(int quantidade)throws EstoqueInsuficienteException{
+         if(quantidade <= 0){
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
+        }
         int novoEstoque;
         novoEstoque = getEstoque() - quantidade;
         if(novoEstoque >= 0){
@@ -33,6 +36,9 @@ public class ProdutoFisico extends Produto{
     }
     @Override
     public void reporEstoque(int quantidade){
+        if(quantidade <= 0){
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
+        }
         int novoEstoque;
         novoEstoque = getEstoque() + quantidade;
         setEstoque(novoEstoque);
@@ -44,11 +50,6 @@ public class ProdutoFisico extends Produto{
     }
     @Override
     public boolean temEstoqueDisponivel(int quantidade){
-        if(getEstoque() >= quantidade){
-            return true;
-        }
-        else{
-            return false;
-        }
+        return quantidade > 0 && getEstoque() >= quantidade;
     }
 }
