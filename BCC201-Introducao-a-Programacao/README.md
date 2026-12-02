@@ -60,15 +60,3 @@ Mantém os **10 melhores tempos** em ordem crescente. A cada vitória, o novo re
 | `ajuda` / `sair` | — | Lista os comandos ou encerra o programa com opção de salvamento. |
 
 ---
-
-## 🚀 Compilação e Execução
-
-```bash
-# Compilação com flags de verificação
-gcc sumplete.c -o sumplete -Wall -Wextra
-
-# Execução
-./sumplete
-
-# Verificação de memória (opcional)
-valgrind --leak-check=full ./sumplete

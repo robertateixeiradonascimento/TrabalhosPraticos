@@ -43,8 +43,3 @@ Os experimentos operam sobre a base de dados real do **Provão (2003)** contendo
 
 ---
 
-## ⚙️ Compilação e Execução
-
-### Compilação
-```bash
-gcc *.c -o ordena -Wall -Wextra

@@ -68,14 +68,3 @@ O projeto está organizado em quatro pacotes principais:
 * **Polimorfismo e Regras de Cálculo:** O frete é calculado considerando apenas itens do tipo `ProdutoFisico` (com isenção automática para compras a partir de R$ 300,00), e o valor final varia conforme a subclasse de `Pagamento` selecionada (desconto no Pix, parcelamento no Cartão).
 
 ---
-
-## 5. Como Compilar e Executar
-
-Na pasta raiz do projeto (onde está localizada a pasta `src`), execute:
-
-```bash
-# Compilar
-javac -encoding UTF-8 -d bin src/excecoes/*.java src/modelo/*.java src/controle/*.java src/visao/*.java src/*.java
-
-# Executar
-java -cp bin Main

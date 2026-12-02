@@ -37,20 +37,3 @@ O projeto segue o padrão de encapsulamento de TAD com separação estrita entre
 | `analisarPolinomio` | Percorre **recursivamente** o intervalo $[a, b]$ com passo `0.1`, identificando intervalos de crescimento, decrescimento e pontos de transição. |
 
 ---
-
-## ⚙️ Compilação e Verificação de Memória
-
-O projeto foi configurado para compilar sem *warnings* sob as diretivas padrão de avaliação e garantir ausência total de vazamentos de memória (*memory leaks*) via **Valgrind**:
-
-```bash
-# Compilação modular (padrão de avaliação)
-gcc -c aluno.c -Wall
-gcc -c tp.c -Wall
-gcc aluno.o tp.o -o exe
-
-# Execução com redirecionamento de caso de teste
-./exe < casoteste.in
-
-# Verificação de vazamento de memória
-gcc -g -o exe *.c -Wall
-valgrind --leak-check=full -s ./exe < casoteste.in

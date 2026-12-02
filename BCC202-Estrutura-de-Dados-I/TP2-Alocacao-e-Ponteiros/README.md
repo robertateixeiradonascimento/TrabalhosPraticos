@@ -34,20 +34,3 @@ O projeto segue a separação entre especificação de interface e implementaç�
 | `juntar_intervalos` | Percorre os blocos livres após uma desalocação e unifica intervalos contíguos em um único segmento contínuo. |
 
 ---
-
-## ⚙️ Compilação e Verificação de Memória
-
-O projeto compila sem *warnings* sob as flags padrão de avaliação e garante desalocação completa da memória dinâmica via **Valgrind**:
-
-```bash
-# Compilação modular (padrão de avaliação)
-gcc -c aluno.c -Wall
-gcc -c tp.c -Wall
-gcc aluno.o tp.o -o exe
-
-# Execução com redirecionamento de caso de teste
-./exe < casoteste.in
-
-# Verificação de vazamento de memória (memory leaks)
-gcc -g -o exe *.c -Wall
-valgrind --leak-check=full -s ./exe < casoteste.in

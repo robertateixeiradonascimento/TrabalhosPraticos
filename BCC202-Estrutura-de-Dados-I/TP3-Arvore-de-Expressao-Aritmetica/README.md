@@ -34,19 +34,3 @@ O projeto segue o encapsulamento estrito de TAD em C, dividindo interface, imple
 
 ---
 
-## ⚙️ Compilação e Verificação de Memória
-
-O projeto foi configurado para compilar sem *warnings* sob as diretivas padrão de avaliação e garantir a liberação integral da memória dinâmica via **Valgrind**[cite: 10, 12]:
-
-```bash
-# Compilação modular (padrão de avaliação)
-gcc -c aluno.c -Wall
-gcc -c tp.c -Wall
-gcc aluno.o tp.o -o exe
-
-# Execução com redirecionamento de caso de teste
-./exe < casoteste.in
-
-# Verificação de vazamento de memória (memory leaks)
-gcc -g -o exe *.c -Wall
-valgrind --leak-check=full -s ./exe < casoteste.in

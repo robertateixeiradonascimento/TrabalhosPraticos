@@ -1,7 +1,8 @@
 # Makefile Mestre - TrabalhosPraticos UFOP
 
 # Caminhos exatos identificados pelo terminal:
-SUBDIRS = BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios \
+SUBDIRS = BCC138-Programacao-Orientada-a-Objetos \
+          BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios \
           BCC202-Estrutura-de-Dados-I/TP2-Alocacao-e-Ponteiros \
           BCC202-Estrutura-de-Dados-I/TP3-Arvore-de-Expressao-Aritmetica
 
