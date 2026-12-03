@@ -25,7 +25,7 @@
 #include "int_f1.h"
 #include "preparo.h"
 
-/* arquivo binario com os n registros a ordenar (copia dos n primeiros da situacao) */
+//arquivo binario com os n registros a ordenar
 #define ARQ_TESTE "provaoOrdenar.dat"
 
 static const char *nomeMetodo(int m) {
@@ -40,7 +40,7 @@ static const char *nomeSituacao(int s) {
          :          "Desordenado aleatoriamente";
 }
 
-/* mensagem de orientacao mostrada quando a linha de comando esta incorreta */
+//mensagem de orientacao mostrada quando a linha de comando esta incorreta
 static void mostrarUso(const char *prog) {
     fprintf(stderr,
         "Uso: %s <metodo> <quantidade> <situacao> [-P]\n"
@@ -53,12 +53,13 @@ static void mostrarUso(const char *prog) {
         "Exemplo: %s 1 2000 3 -P\n", prog, prog);
 }
 
-/* converte texto em inteiro, aceitando apenas numeros completos dentro de [min, max] */
+//converte texto em inteiro, aceitando apenas numeros completos dentro de [min, max]
 static int lerInteiro(const char *txt, long min, long max, long *valor) {
     char *fim;
     errno = 0;
     long v = strtol(txt, &fim, 10);
-    if (errno != 0 || fim == txt || *fim != '\0' || v < min || v > max) return 0;
+    if (errno != 0 || fim == txt || *fim != '\0' || v < min || v > max) 
+     return 0;
     *valor = v;
     return 1;
 }
@@ -80,7 +81,7 @@ static void imprimirResultados(int metodo, long quantidade, int situacao,
     printf("=================================================\n");
 }
 
-/* mostra os registros de um arquivo binario (usado com -P, fora das metricas) */
+//mostra os registros de um arquivo binario (usado com -P, fora das metricas) 
 static void imprimirBinario(const char *nome, const char *titulo) {
     FILE *f = fopen(nome, "rb");
     if (!f) {
@@ -94,7 +95,7 @@ static void imprimirBinario(const char *nome, const char *titulo) {
     fclose(f);
 }
 
-/* Metodo 3: Quicksort Externo sobre o proprio arquivo (3 ponteiros: Li, Ei e LEs) */
+//Metodo 3: Quicksort Externo sobre o proprio arquivo (3 ponteiros: Li, Ei e LEs) 
 static int executaMetodo3(long n, int imprimir, Metricas *m) {
     if (imprimir) imprimirBinario(ARQ_TESTE, "Dados de entrada");
 
@@ -109,7 +110,7 @@ static int executaMetodo3(long n, int imprimir, Metricas *m) {
         return -1;
     }
 
-    /* zera os contadores globais (eles tambem sao usados ao gerar crescente.bin) */
+    //zera os contadores globais
     num_leituras = num_escritas = num_comparacoes = 0;
     double inicio = tempoAtual();
     QuicksortExterno(&ArqLi, &ArqEi, &ArqLEs, 1, (int)n);
@@ -160,7 +161,7 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    /* gera binario.bin, crescente.bin e decrescente.bin na primeira execucao */
+    //gera binario.bin, crescente.bin e decrescente.bin na primeira execucao 
     if (garantirArquivosBase() != 0) return 1;
 
     long total = contarRegistros(ARQ_BIN_BASE);
@@ -174,7 +175,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    /* copia os n primeiros registros da situacao escolhida para o arquivo a ordenar */
+    //copia os n primeiros registros da situacao escolhida para o arquivo a ordenar
     if (prepararSituacao(ARQ_BIN_BASE, ARQ_TESTE, (int)quantidade, (int)situacao) != 0) return 1;
 
     Metricas m = {0, 0, 0, 0.0};

@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 #include "registro.h"
-#include "int2f.h"   /* reaproveita Metricas, heap de selecao por substituicao e finaliza_saida */
+#include "int2f.h" 
 
 /* Metodo 2: intercalacao balanceada de varios caminhos com f+1 fitas
    (intercala f fitas em 1 e redistribui os blocos a cada passada).
@@ -19,7 +19,6 @@
 #endif
 #define NUM_FITAS_F1    (F_CAMINHOS + 1)
 
-/* retorna 0 em caso de sucesso e -1 em caso de erro; resultado em resultado_metodo2.txt */
 int executa_metodo_2(const char *nome_arquivo_entrada, int imprimir_tela, Metricas *m);
 
 #endif

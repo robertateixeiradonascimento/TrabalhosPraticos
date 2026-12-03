@@ -20,9 +20,7 @@ long contarRegistros(const char *nomeArqBin) {
     return bytes / (long)sizeof(Registro);
 }
 
-/* (era o arquivo.c) provao.txt -> binario.bin */
 static int textoParaBinario(void) {
-    /* aceita o nome original (PROVAO.TXT) ou em minusculas (provao.txt) */
     FILE *arquivo = fopen("PROVAO.TXT", "r");
     if (!arquivo) arquivo = fopen("provao.txt", "r");
     if (!arquivo) { fprintf(stderr, "Erro: arquivo PROVAO.TXT nao encontrado na pasta do programa.\n"); return -1; }
@@ -48,7 +46,6 @@ static int textoParaBinario(void) {
     return 0;
 }
 
-/* (era o crescenteEdecrecente.c) binario.bin -> crescente.bin (Quicksort Externo) -> decrescente.bin */
 static int gerarCrescenteDecrescente(void) {
     FILE *orig = fopen(ARQ_BIN_BASE, "rb");
     FILE *cres = fopen("crescente.bin", "wb");
@@ -84,11 +81,13 @@ static int gerarCrescenteDecrescente(void) {
 int garantirArquivosBase(void) {
     if (!existe(ARQ_BIN_BASE)) {
         printf("Gerando %s a partir de PROVAO.TXT...\n", ARQ_BIN_BASE);
-        if (textoParaBinario() != 0) return -1;
+        if (textoParaBinario() != 0) 
+         return -1;
     }
     if (!existe("crescente.bin") || !existe("decrescente.bin")) {
         printf("Gerando crescente.bin e decrescente.bin (so na primeira execucao)...\n");
-        if (gerarCrescenteDecrescente() != 0) return -1;
+        if (gerarCrescenteDecrescente() != 0) 
+         return -1;
     }
     return 0;
 }

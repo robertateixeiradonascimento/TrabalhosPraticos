@@ -25,23 +25,27 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define FITA_SAIDA F_CAMINHOS   /* indice da unica fita de saida (a 20a fita) */
+#define FITA_SAIDA F_CAMINHOS   //indice da unica fita de saida 
 
-/* no do heap de intercalacao: registro + fita de onde ele veio */
+//no do heap de intercalacao: registro + fita de onde ele veio
 typedef struct {
-    Registro reg;   /* reg.marcado = marca de fim de bloco */
+    //reg.marcado = marca de fim de bloco
+    Registro reg;  
     int fita;
 } NoF1;
 
-/* compara as notas de dois nos (conta uma comparacao entre chaves) */
+//compara as notas de dois nos
 static int compara_no_f1(const NoF1 *a, const NoF1 *b, Metricas *m) {
     m->comparacoes++;
-    if (a->reg.nota > b->reg.nota) return 1;
-    if (a->reg.nota < b->reg.nota) return -1;
+    if (a->reg.nota > b->reg.nota) 
+     return 1;
+    if (a->reg.nota < b->reg.nota) 
+     return -1;
+
     return 0;
 }
 
-/* desce o elemento da posicao esq ate a posicao correta do min-heap */
+//desce o elemento da posicao esq ate a posicao correta do min-heap 
 static void refaz_heap_f1(NoF1 *heap, int esq, int dir, Metricas *m) {
     int i = esq;
     int j = i * 2 + 1;
@@ -56,7 +60,7 @@ static void refaz_heap_f1(NoF1 *heap, int esq, int dir, Metricas *m) {
     heap[i] = aux;
 }
 
-/* constroi o min-heap de baixo para cima */
+//constroi o min-heap de baixo para cima
 static void constroi_heap_f1(NoF1 *heap, int n, Metricas *m) {
     for (int esq = n / 2 - 1; esq >= 0; esq--) refaz_heap_f1(heap, esq, n - 1, m);
 }
@@ -65,7 +69,7 @@ static void nome_fita(char *buf, int i) {
     sprintf(buf, "fita_f1_%d.bin", i);
 }
 
-/* fecha e apaga todas as fitas temporarias */
+//fecha e apaga todas as fitas temporarias 
 static void fecha_e_remove(FILE **fitas, int n) {
     char nome[40];
     for (int i = 0; i < n; i++) {
@@ -76,7 +80,7 @@ static void fecha_e_remove(FILE **fitas, int n) {
     }
 }
 
-/* esvazia uma fita (reabre truncando). Retorna 0 em sucesso e -1 em erro */
+//esvazia uma fita (reabre truncando). Retorna 0 em sucesso e -1 em erro 
 static int trunca_fita(FILE **fitas, int i) {
     char nome[40];
     nome_fita(nome, i);
@@ -89,21 +93,21 @@ static int trunca_fita(FILE **fitas, int i) {
     return 0;
 }
 
-/* grava um registro na fita contando a transferencia de escrita */
+//grava um registro na fita contando a transferencia de escrita
 static void grava(FILE *fita, Registro *r, Metricas *m) {
     fwrite(r, sizeof(Registro), 1, fita);
     m->transferencias_escrita++;
 }
 
-/* Fase 1: selecao por substituicao com memoria de TAM_MEMORIA_F1 registros.
-   Grava os blocos alternadamente nas f fitas de entrada e preenche blocos_fita[].
-   Retorna o total de blocos gerados. */
+//Fase 1: selecao por substituicao com memoria de TAM_MEMORIA_F1 registros.
+//grava os blocos alternadamente nas f fitas de entrada e preenche blocos_fita[].
+//retorna o total de blocos gerados
 static int gera_blocos_f1(FILE *entrada, FILE **fitas, int f, int *blocos_fita, Metricas *m) {
     Registro heap[TAM_MEMORIA_F1];
     int tam = 0, marcados = 0, total = 0, fita_atual = 0;
     for (int i = 0; i < f; i++) blocos_fita[i] = 0;
 
-    /* enche a memoria interna */
+    //enche a memoria interna 
     while (tam < TAM_MEMORIA_F1 && ler_registro_binario(entrada, &heap[tam], m)) {
         heap[tam].marcado = 0;
         tam++;
@@ -117,18 +121,19 @@ static int gera_blocos_f1(FILE *entrada, FILE **fitas, int f, int *blocos_fita, 
         Registro menor = heap[0];
         Registro novo;
         if (ler_registro_binario(entrada, &novo, m)) {
-            /* registro menor que o que acabou de sair pertence ao proximo bloco */
+            //registro menor que o que acabou de sair pertence ao proximo bloco 
             m->comparacoes++;
             if (novo.nota < menor.nota) { novo.marcado = 1; marcados++; }
             else novo.marcado = 0;
             heap[0] = novo;
         } else {
-            heap[0] = heap[tam - 1];   /* entrada acabou: a memoria vai esvaziando */
+            heap[0] = heap[tam - 1];   //entrada acabou: a memoria vai esvaziando
             tam--;
         }
-        if (tam > 0) refaz_heap(heap, 0, tam - 1, m);
+        if (tam > 0) 
+         refaz_heap(heap, 0, tam - 1, m);
 
-        /* o bloco termina quando todos os registros na memoria estao marcados */
+        //o bloco termina quando todos os registros na memoria estao marcados 
         int fim_bloco = (tam == 0) || (marcados == tam);
         menor.marcado = fim_bloco;
         grava(fitas[fita_atual], &menor, m);
@@ -137,7 +142,7 @@ static int gera_blocos_f1(FILE *entrada, FILE **fitas, int f, int *blocos_fita, 
             for (int i = 0; i < tam; i++) heap[i].marcado = 0;
             marcados = 0;
             constroi_heap(heap, tam, m);
-            fita_atual = (fita_atual + 1) % f;   /* proximo bloco vai para a proxima fita */
+            fita_atual = (fita_atual + 1) % f;   //proximo bloco vai para a proxima fita 
             blocos_fita[fita_atual]++;
             total++;
         }
@@ -145,7 +150,7 @@ static int gera_blocos_f1(FILE *entrada, FILE **fitas, int f, int *blocos_fita, 
     return total;
 }
 
-/* Intercala UM bloco de cada fita participante em um unico bloco na fita de saida. */
+//Intercala UM bloco de cada fita participante em um unico bloco na fita de saida. 
 static void intercala_um_bloco(FILE **fitas, const int *part, int np, FILE *saida, Metricas *m) {
     NoF1 heap[F_CAMINHOS];
     int tam = 0;
@@ -163,21 +168,21 @@ static void intercala_um_bloco(FILE **fitas, const int *part, int np, FILE *said
         NoF1 menor = heap[0];
         Registro prox;
         if (!menor.reg.marcado && ler_registro_binario(fitas[menor.fita], &prox, m)) {
-            heap[0].reg = prox;           /* a fita ainda tem registros neste bloco */
+            heap[0].reg = prox;           //a fita ainda tem registros neste bloco
         } else {
-            heap[0] = heap[tam - 1];      /* o bloco desta fita acabou */
+            heap[0] = heap[tam - 1];      //o bloco desta fita acabou
             tam--;
         }
         if (tam > 0) refaz_heap_f1(heap, 0, tam - 1, m);
 
         Registro saida_reg = menor.reg;
-        saida_reg.marcado = (tam == 0);   /* ultimo registro do bloco intercalado */
+        saida_reg.marcado = (tam == 0);   //ultimo registro do bloco intercalado
         grava(saida, &saida_reg, m);
     }
 }
 
-/* Redistribui os blocos da fita de saida, alternadamente, nas f fitas de entrada.
-   Retorna 0 em sucesso e -1 em erro. */
+//redistribui os blocos da fita de saida, alternadamente, nas f fitas de entrada.
+//retorna 0 em sucesso e -1 em erro. 
 static int redistribui(FILE **fitas, int f, int *blocos_fita, int total, Metricas *m) {
     for (int i = 0; i < f; i++) {
         if (trunca_fita(fitas, i) != 0) return -1;
@@ -188,10 +193,11 @@ static int redistribui(FILE **fitas, int f, int *blocos_fita, int total, Metrica
     int fita = 0;
     for (int b = 0; b < total; b++) {
         blocos_fita[fita]++;
-        /* copia o bloco registro a registro ate a marca de fim de bloco */
+        //copia o bloco registro a registro ate a marca de fim de bloco
         while (ler_registro_binario(fitas[FITA_SAIDA], &r, m)) {
             grava(fitas[fita], &r, m);
-            if (r.marcado) break;
+            if (r.marcado) 
+             break;
         }
         fita = (fita + 1) % f;
     }
@@ -199,7 +205,7 @@ static int redistribui(FILE **fitas, int f, int *blocos_fita, int total, Metrica
     return trunca_fita(fitas, FITA_SAIDA);
 }
 
-/* mostra os registros de entrada (opcao -P), sem contar nas metricas */
+//mostra os registros de entrada (opcao -P), sem contar nas metricas
 static void imprime_entrada(FILE *arq) {
     Registro reg;
     printf("=== Dados de entrada ===\n");
@@ -219,11 +225,11 @@ int executa_metodo_2(const char *nome_arquivo_entrada, int imprimir_tela, Metric
         fprintf(stderr, "Erro: nao foi possivel abrir o arquivo de entrada '%s'.\n", nome_arquivo_entrada);
         return -1;
     }
-    if (imprimir_tela) imprime_entrada(entrada);
+    if (imprimir_tela) 
+     imprime_entrada(entrada);
 
     double inicio = tempoAtual();
 
-    /* cria as f+1 fitas temporarias */
     FILE *fitas[NUM_FITAS_F1];
     char nome[40];
     for (int i = 0; i < NUM_FITAS_F1; i++) fitas[i] = NULL;
@@ -238,21 +244,21 @@ int executa_metodo_2(const char *nome_arquivo_entrada, int imprimir_tela, Metric
         }
     }
 
-    int blocos[F_CAMINHOS];   /* blocos ainda nao intercalados em cada fita de entrada */
+    int blocos[F_CAMINHOS];   // blocos ainda nao intercalados em cada fita de entrada
 
-    /* Fase 1: geracao dos blocos ordenados */
+    //geracao dos blocos ordenados
     int total = gera_blocos_f1(entrada, fitas, f, blocos, m);
     fclose(entrada);
     for (int i = 0; i < f; i++) { fflush(fitas[i]); rewind(fitas[i]); }
 
-    /* com um unico bloco o arquivo ja esta ordenado na fita 0 */
+    //com um unico bloco o arquivo ja esta ordenado na fita 0
     int fita_final = 0;
 
-    /* Fase 2: passadas de intercalacao (f fitas -> 1 fita) + redistribuicao */
+    //passadas de intercalacao (f fitas -> 1 fita) + redistribuicao
     while (total > 1) {
         int novos = 0;
-        for (;;) {
-            /* participam desta intercalacao as fitas que ainda tem bloco */
+        while (1) {
+            //participam desta intercalacao as fitas que ainda tem bloco
             int part[F_CAMINHOS], np = 0;
             for (int i = 0; i < f; i++)
                 if (blocos[i] > 0) { part[np++] = i; blocos[i]--; }
@@ -262,9 +268,12 @@ int executa_metodo_2(const char *nome_arquivo_entrada, int imprimir_tela, Metric
         }
         fflush(fitas[FITA_SAIDA]);
         total = novos;
-        if (total == 1) { fita_final = FITA_SAIDA; break; }
+        if (total == 1) {
+            fita_final = FITA_SAIDA; 
+            break; 
+        }
 
-        /* mais de um bloco: volta a distribuir os blocos nas f fitas de entrada */
+        //mais de um bloco: volta a distribuir os blocos nas f fitas de entrada
         if (redistribui(fitas, f, blocos, total, m) != 0) {
             fecha_e_remove(fitas, NUM_FITAS_F1);
             return -1;
@@ -275,7 +284,7 @@ int executa_metodo_2(const char *nome_arquivo_entrada, int imprimir_tela, Metric
 
     int status;
     if (total == 0) {
-        FILE *vazio = fopen("resultado_metodo2.txt", "w");   /* entrada vazia */
+        FILE *vazio = fopen("resultado_metodo2.txt", "w"); 
         status = vazio ? 0 : -1;
         if (vazio) fclose(vazio);
     } else {

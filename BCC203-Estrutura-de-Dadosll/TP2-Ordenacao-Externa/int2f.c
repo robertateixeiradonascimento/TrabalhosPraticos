@@ -340,7 +340,7 @@ int executa_metodo_1(const char *nome_arquivo_entrada, int imprimir_tela, Metric
     FILE **fitas_entrada = &fitas[0];
     FILE **fitas_saida = &fitas[NUM_FITAS_LADO];
 
-    //fase 1 geracao dos blocos iniciais e contagem de quantos foram gerados
+    //fase 1: geracao dos blocos iniciais e contagem de quantos foram gerados
     int blocos_ativos = geracao_blocos_substituicao(arq_entrada, fitas_saida, NUM_FITAS_LADO, m);
     fclose(arq_entrada);
 
@@ -349,7 +349,7 @@ int executa_metodo_1(const char *nome_arquivo_entrada, int imprimir_tela, Metric
         rewind(fitas_saida[i]);
     }
 
-    //fase 2 intercalacao alternando as metades ate sobrar apenas 1 bloco
+    //fase 2: intercalacao alternando as metades ate sobrar apenas 1 bloco
     while (blocos_ativos > 1) {
         //a saida da fase anterior vira a entrada da fase atual
         FILE **temp = fitas_entrada;

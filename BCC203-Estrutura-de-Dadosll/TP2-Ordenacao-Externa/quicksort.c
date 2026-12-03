@@ -58,14 +58,18 @@ void LeSup(FILE **ArqLEs, TipoRegistro *UltLido, int *Ls, short *OndeLer) {
     //o ponteiro tem que ser reposicionado para a posicao certa a ser lida
     //ja que apos cada leitura o ponteira "pula" pra frente e a leitura caminha para tras
     fseek(*ArqLEs, (*Ls - 1) * sizeof(TipoRegistro), SEEK_SET);
-    fread(UltLido, sizeof(TipoRegistro), 1, *ArqLEs);
+    if(fread(UltLido, sizeof(TipoRegistro), 1, *ArqLEs) != 1){
+        return;
+    }
     num_leituras++;
     (*Ls)--;
     *OndeLer = FALSE;//variavel de controle para que a proxima leitura seja feita plea esquerda
 }
 //le os valores a partir da esquerda do arquivo
 void LeInf(FILE **ArqLi, TipoRegistro *UltLido, int *Li, short *OndeLer) {
-    fread(UltLido, sizeof(TipoRegistro), 1, *ArqLi);
+    if(fread(UltLido, sizeof(TipoRegistro), 1, *ArqLi) != 1){
+        return;
+    }
     num_leituras++;
     (*Li)++;
     *OndeLer = TRUE;//variavel de controle para que a proxima leitura seja feita pela direita
@@ -184,7 +188,7 @@ void QuicksortExterno(FILE **ArqLi, FILE **ArqEi, FILE **ArqLEs, int Esq, int Di
 }
  
  
-/* copia os n primeiros registros de arqBinOrig (binario.bin = PROVAO.TXT na ordem original)
+/*copia os n primeiros registros de arqBinOrig (binario.bin = PROVAO.TXT na ordem original)
    para o arquivo que sera ordenado e, conforme a situacao, deixa essa AMOSTRA:
      1 = ordenada ascendentemente, 2 = ordenada descendentemente, 3 = ordem original.
    Retorna 0 em caso de sucesso e -1 em caso de erro. */
@@ -210,7 +214,9 @@ static int copiarPrimeiros(const char *origem, const char *destino, int n) {
 static int ordenarArquivoCrescente(const char *nome, int n) {
     FILE *a = fopen(nome, "r+b"), *b = fopen(nome, "r+b"), *c = fopen(nome, "r+b");
     if (!a || !b || !c) {
-        if (a) fclose(a); if (b) fclose(b); if (c) fclose(c);
+        if (a) fclose(a); 
+        if (b) fclose(b); 
+        if (c) fclose(c);
         return -1;
     }
     QuicksortExterno(&a, &b, &c, 1, n);
@@ -220,12 +226,14 @@ static int ordenarArquivoCrescente(const char *nome, int n) {
  
 int prepararSituacao(const char *arqBinOrig, const char *arqBinTeste, int n, int situacao) {
     if (copiarPrimeiros(arqBinOrig, arqBinTeste, n) != 0) return -1;
-    if (situacao == 3) return 0;
+    if (situacao == 3) 
+     return 0;
  
     if (ordenarArquivoCrescente(arqBinTeste, n) != 0) return -1;   /* amostra em ordem crescente */
-    if (situacao == 1) return 0;
+    if (situacao == 1) 
+     return 0;
  
-    /* situacao 2: inverte o arquivo ja ordenado */
+    //situacao 2: inverte o arquivo ja ordenado 
     const char *tmp = "provaoTmp.dat";
     FILE *in = fopen(arqBinTeste, "rb"), *out = fopen(tmp, "wb");
     if (!in || !out) { if (in) fclose(in); if (out) fclose(out); return -1; }
