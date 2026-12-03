@@ -35,26 +35,47 @@ Os experimentos operam sobre a base de dados real do **Provão (2003)** contendo
 | `curso` | `char[31]` | `70 – 99` | Nome do curso de graduação[cite: 13] |
 
 ### Cenários Experimentais
-* **Volumes ($n$):** `100`, `200`, `2.000`, `20.000`, `200.000` e `471.705` registros[cite: 13].
+* **Volumes ($n$):** `100`, `200`, `2.000`, `20.000`, `200.000` e `471.705` registros.
 * **Disposições Iniciais:**
-  * `1`: Arquivo previamente ordenado **ascendentemente** pelas notas[cite: 14];
-  * `2`: Arquivo previamente ordenado **descendentemente** pelas notas[cite: 14];
-  * `3`: Arquivo **desordenado aleatoriamente** (disposição original de `PROVAO.TXT`)[cite: 13, 14].
+  * `1`: Arquivo previamente ordenado **ascendentemente** pelas notas;
+  * `2`: Arquivo previamente ordenado **descendentemente** pelas notas;
+  * `3`: Arquivo **desordenado aleatoriamente** (disposição original de `PROVAO.TXT`).
 
 ---
 
+## 🛠️ Como Compilar
 
-===========================================================
-# COMO COMPILAR:
-#   make          -> Compila os arquivos .c e gera o executavel "ordena"
-#
-# COMO EXECUTAR:
-#   ./ordena <metodo> <quantidade> <situacao> [-P]
-#     <metodo>    : 1 (Intercalacao 2f) | 2 (Intercalacao f+1) | 3 (Quicksort Ext.)
-#     <quantidade>: 1 a 471705 registros
-#     <situacao>  : 1 (Ascendente) | 2 (Descendente) | 3 (Aleatorio)
-#     [-P]        : (Opcional) Imprime registros antes e depois da ordenacao
-#
-#   Exemplo: ./ordena 1 2000 3
-#   Ou rode: make run (executa um teste padrao: ./ordena 1 100 3 -P)
+Para compilar os arquivos `.c` e gerar o executável `ordena`, basta rodar o comando abaixo no terminal:
 
+```bash
+make
+```
+
+## 🚀 Como Executar
+
+Utilize a seguinte sintaxe para rodar o programa:
+
+```bash
+./ordena <metodo> <quantidade> <situacao> [-P]
+```
+
+### Parâmetros
+
+| Parâmetro | Descrição | Valores Aceitos |
+| :--- | :--- | :--- |
+| **`<metodo>`** | Algoritmo de ordenação externa | `1` — Intercalação 2f<br>`2` — Intercalação f+1<br>`3` — Quicksort Externo |
+| **`<quantidade>`** | Número de registros a serem ordenados | `1` a `471705` |
+| **`<situacao>`** | Ordenação inicial dos dados de entrada | `1` — Ascendente<br>`2` — Descendente<br>`3` — Aleatório |
+| **`[-P]`** | *(Opcional)* Exibe os registros antes e depois da ordenação | `-P` |
+
+### Exemplos de Uso
+
+* **Execução personalizada** (Intercalação 2f, 2000 registros, entrada aleatória):
+  ```bash
+  ./ordena 1 2000 3
+  ```
+
+* **Teste rápido via Makefile** (executa `./ordena 1 100 3 -P`):
+  ```bash
+  make run
+  ```
