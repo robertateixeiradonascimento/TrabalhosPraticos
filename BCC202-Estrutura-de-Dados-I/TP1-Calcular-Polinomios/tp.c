@@ -6,18 +6,20 @@ int main() {
     polinomio* p;
     int n, e;
     float a, x, y;
+     
 
+    printf("Número de polinômios: ");
     // leitura do numero de termos
     if (scanf("%d", &n) != 1) return 0;
     
     p = criarPolinomio(n);
-
+    printf("Entre com os %d valores para construir o polinômio: \n", n);
     // leitura dos coeficientes e expoentes
     for(int i = 0; i < n; i++){
         scanf("%f %d", &a, &e);
         lerPolinomio(p, i, a, e);
     }
-
+    printf("Qual intervalo quer analisar: ");
     // leitura do intervalo [x, y]
     scanf("%f %f", &x, &y);
 

@@ -12,9 +12,9 @@ $$P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_2 x^2 + a_1 x + a_0$$
 
 O sistema realiza o estudo da variação da função em um intervalo fechado $[a, b]$ por meio do sinal de sua derivada primeira $P'(x)$, percorrendo o domínio com passo discreto $\Delta x = 0.1$:
 
-* **Crescimento ($P'(x) > 0$):** Subintervalos onde a função apresenta inclinação positiva.
-* **Decrescimento ($P'(x) < 0$):** Subintervalos onde a função apresenta inclinação negativa.
-* **Pontos de Transição ($P'(x) = 0$ ou mudança de sinal):** Pontos críticos exatos ou subintervalos de largura $0.1$ onde ocorre inversão monotônica.
+- **Crescimento ($P'(x) > 0$):** Subintervalos onde a função apresenta inclinação positiva.
+- **Decrescimento ($P'(x) < 0$):** Subintervalos onde a função apresenta inclinação negativa.
+- **Pontos de Transição ($P'(x) = 0$ ou mudança de sinal):** Pontos críticos exatos ou subintervalos de largura $0.1$ onde ocorre inversão monotônica.
 
 ---
 
@@ -22,9 +22,9 @@ O sistema realiza o estudo da variação da função em um intervalo fechado $[a
 
 O projeto segue o padrão de encapsulamento de TAD com separação estrita entre interface e implementação em três arquivos:
 
-* **`aluno.h`**: Especificação da interface pública do TAD `Polinomio`, tipos opacos/estruturas e protótipos das operações.
-* **`aluno.c`**: Implementação das operações de manipulação algébrica, gerenciamento de memória e varredura recursiva.
-* **`tp.c`**: Módulo principal responsável exclusivamente pela leitura da entrada padrão (`stdin`), invocação das operações do TAD e formatação rigorosa da saída.
+- **`aluno.h`**: Especificação da interface pública do TAD `Polinomio`, tipos opacos/estruturas e protótipos das operações.
+- **`aluno.c`**: Implementação das operações de manipulação algébrica, gerenciamento de memória e varredura recursiva.
+- **`tp.c`**: Módulo principal responsável exclusivamente pela leitura da entrada padrão (`stdin`), invocação das operações do TAD e formatação rigorosa da saída.
 
 ### Operações Principais do TAD
 
@@ -38,13 +38,28 @@ O projeto segue o padrão de encapsulamento de TAD com separação estrita entre
 
 ---
 
-## 🛠️ Como Compilar e Executar
+## 🚀 Como Compilar e Executar
 
-### Opção 1: Compilando pela raiz do repositório (`TrabalhosPraticos`)
-
-A partir da raiz do projeto, você pode utilizar o **Makefile Mestre** para compilar todos os trabalhos de uma vez e depois acessar a pasta do TP1:
+### 1. Executando dentro da pasta do trabalho
+Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`):
 
 ```bash
-make
 cd BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios
+make
+./tp_exec
 ```
+
+### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
+Caso já tenha compilado os projetos na raiz com `make`, também é possível executar diretamente usando o atalho do `Makefile` mestre:
+
+```bash
+make run-bcc202-tp1
+```
+
+### 3. Comandos auxiliares (`Makefile` local)
+
+| Comando | Descrição |
+| :--- | :--- |
+| `make` | Compila os arquivos `.c` e gera o executável `tp_exec` |
+| `make run` | Compila (se necessário) e executa `./tp_exec` |
+| `make clean` | Remove os arquivos objeto (`.o`) e o executável `tp_exec` |

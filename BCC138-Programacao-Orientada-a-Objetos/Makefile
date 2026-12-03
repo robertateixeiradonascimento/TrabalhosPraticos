@@ -5,7 +5,7 @@ BIN = bin
 EXEC = tp_exec
 FLAGS = -encoding UTF-8 -d $(BIN)
 
-FONTES = $(SRC)/excecoes/*.java $(SRC)/modelo/*.java $(SRC)/controle/*.java $(SRC)/visao/*.java $(SRC)/*.java
+FONTES = $(wildcard $(SRC)/excecoes/*.java $(SRC)/modelo/*.java $(SRC)/controle/*.java $(SRC)/visao/*.java $(SRC)/*.java)
 
 .PHONY: all compilar run clean
 
@@ -16,7 +16,7 @@ compilar:
 	$(JAVAC) $(FLAGS) $(FONTES)
 
 $(EXEC): compilar
-	printf '#!/bin/sh\nexec $(JAVA) -cp $(BIN) Main "$$@"\n' > $(EXEC)
+	printf '#!/bin/sh\nDIR="$$(cd "$$(dirname "$$0")" && pwd)"\nexec $(JAVA) -cp "$$DIR/$(BIN)" Main "$$@"\n' > $(EXEC)
 	chmod +x $(EXEC)
 
 run: $(EXEC)

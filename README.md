@@ -37,9 +37,31 @@ Algoritmos de ordenação em memória secundária, pesquisa externa e árvores d
 
 ## 🚀 Como Acessar os Projetos
 
-Cada diretório possui suas próprias instruções de compilação (`Makefile` para projetos em C/C++ ou comandos `javac`/`java` para projetos em Java) e um arquivo de documentação detalhando os parâmetros e passos de execução.
+O repositório conta com um **`Makefile` mestre** na raiz que automatiza a compilação e a execução dos trabalhos integrados, além de Makefiles individuais e documentações detalhadas dentro de cada subdiretório.
 
-1. **Clonar o repositório:**
+1. **Clonar o repositório e entrar na raiz:**
    ```bash
-   git clone [https://github.com/robertateixeiradonascimento/TrabalhosPraticos.git](https://github.com/robertateixeiradonascimento/TrabalhosPraticos.git)
+   git clone https://github.com/robertateixeiradonascimento/TrabalhosPraticos.git
    cd TrabalhosPraticos
+   ```
+
+2. **Compilar todos os projetos (na raiz do repositório):**
+   ```bash
+   make
+   ```
+
+3. **Executar um projeto específico (exemplo com o TP3 de BCC202):**
+   ```bash
+   make run-bcc202-tp3
+   ```
+
+   ### Outros atalhos disponíveis na raiz
+
+| Comando | Ação |
+| :--- | :--- |
+| `make run-bcc138` | Executa a Loja Virtual em Java (BCC138) |
+| `make run-bcc201` | Executa o Jogo Sumplete (BCC201) |
+| `make run-bcc202-tp1` | Executa a Calculadora de Polinômios (BCC202 - TP1) |
+| `make run-bcc202-tp2` | Executa Alocação Dinâmica e Memória (BCC202 - TP2) |
+| `make run-bcc202-tp3` | Executa a Árvore de Expressão Aritmética (BCC202 - TP3) |
+| `make clean` | Remove todos os binários e arquivos objeto gerados |

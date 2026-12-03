@@ -18,11 +18,11 @@ Para garantir que toda instância gerada possua solução válida em tempo $O(N^
 
 O projeto foi estruturado sob rigoroso controle de recursos e legibilidade, aplicando fundamentos essenciais de computação:
 
-* **Gerenciamento Dinâmico de Memória ($O(N^2)$):** Alocação sob demanda de três matrizes dinâmicas (`tabela`, `solucao`, `removidoouadicionado`) e dois vetores de restrições (`somalinha`, `somacoluna`) via `malloc`/`calloc`, dimensionados conforme o nível escolhido ($N \in \{3, 5, 7\}$). Inclui rotina dedicada (`liberarMemoria`) para desalocação integral e prevenção de vazamentos de memória (*memory leaks*), validada com **Valgrind**.
-* **Encapsulamento de Estado (`struct`):** Concentração de todo o contexto da execução na estrutura `Sumplete` e dos registros de desempenho na estrutura `Ranking`, mantendo a separação clara entre lógica de estado, E/S em disco e renderização.
-* **Serialização e Persistência Determinística:** Protocolo próprio baseado em arquivos texto (`.sum` e `sumplete.rnk`) capaz de salvar e reconstruir o estado exato de uma partida interrompida, preservando inclusive o tempo de execução acumulado.
-* **Cronometragem em Tempo Real:** Medição precisa com `struct timeval` e `gettimeofday` (`<sys/time.h>`), contabilizando apenas o tempo efetivo de resolução entre pausas e salvamentos.
-* **Interface CLI com Unicode e ANSI:** Renderização tabular em terminal utilizando caracteres *Box Drawing* e códigos de escape ANSI para feedback visual imediato das restrições satisfeitas ou descartadas.
+- **Gerenciamento Dinâmico de Memória ($O(N^2)$):** Alocação sob demanda de três matrizes dinâmicas (`tabela`, `solucao`, `removidoouadicionado`) e dois vetores de restrições (`somalinha`, `somacoluna`) via `malloc`/`calloc`, dimensionados conforme o nível escolhido ($N \in \{3, 5, 7\}$). Inclui rotina dedicada (`liberarMemoria`) para desalocação integral e prevenção de vazamentos de memória (*memory leaks*), validada com **Valgrind**.
+- **Encapsulamento de Estado (`struct`):** Concentração de todo o contexto da execução na estrutura `Sumplete` e dos registros de desempenho na estrutura `Ranking`, mantendo a separação clara entre lógica de estado, E/S em disco e renderização.
+- **Serialização e Persistência Determinística:** Protocolo próprio baseado em arquivos texto (`.sum` e `sumplete.rnk`) capaz de salvar e reconstruir o estado exato de uma partida interrompida, preservando inclusive o tempo de execução acumulado.
+- **Cronometragem em Tempo Real:** Medição precisa com `struct timeval` e `gettimeofday` (`<sys/time.h>`), contabilizando apenas o tempo efetivo de resolução entre pausas e salvamentos.
+- **Interface CLI com Unicode e ANSI:** Renderização tabular em terminal utilizando caracteres *Box Drawing* e códigos de escape ANSI para feedback visual imediato das restrições satisfeitas ou descartadas.
 
 ---
 
@@ -60,3 +60,30 @@ Mantém os **10 melhores tempos** em ordem crescente. A cada vitória, o novo re
 | `ajuda` / `sair` | — | Lista os comandos ou encerra o programa com opção de salvamento. |
 
 ---
+
+## 🚀 Como Compilar e Executar
+
+### 1. Executando dentro da pasta do trabalho
+Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`):
+
+```bash
+cd BCC201-Introducao-a-Programaacao
+make
+./tp_exec
+```
+
+### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
+Caso já tenha compilado os projetos na raiz com `make`, também é possível executar diretamente usando o atalho do `Makefile` mestre:
+
+```bash
+make run-bcc201
+```
+
+### 3. Comandos auxiliares (`Makefile` local)
+
+| Comando | Descrição |
+| :--- | :--- |
+| `make` | Compila os arquivos `.c` e gera o executável `tp_exec` |
+| `make run` | Compila (se necessário) e executa `./tp_exec` |
+| `make valgrind` | Executa o jogo sob o Valgrind para verificar vazamentos de memória |
+| `make clean` | Remove os arquivos objeto (`.o`) e o executável `tp_exec` |
