@@ -46,7 +46,7 @@ Acesse o diretório do projeto, compile com `make` e execute o binário gerado (
 ```bash
 cd BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios
 make
-./tp_exec < entrada.txt
+./tp_exec 
 ```
 
 ### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
