@@ -62,12 +62,32 @@ O repositório conta com um **`Makefile` mestre** na raiz que automatiza a compi
    ./ordena <metodo> <quantidade> <situacao> [-P]
    ```
 
-   | Parâmetro      | Descrição                                           |
-   | :------------- | :-------------------------------------------------- |
-   | `<metodo>`     | Método de ordenação a ser utilizado                 |
-   | `<quantidade>` | Quantidade de registros a serem processados         |
-   | `<situacao>`   | Situação dos dados de entrada                       |
-   | `[-P]`         | (Opcional) Imprime o resultado ordenado             |
+   **Parâmetros:**
+
+   | Parâmetro      | Descrição |
+   | :------------- | :-------- |
+   | `<metodo>`     | Método de ordenação externa a ser executado (veja abaixo) |
+   | `<quantidade>` | Quantidade de registros (alunos) a serem ordenados (veja abaixo) |
+   | `<situacao>`   | Situação da ordem inicial dos registros (veja abaixo) |
+   | `[-P]`         | (Opcional) Quando informado, apresenta na tela os dados dos alunos antes da ordenação e o resultado da ordenação realizada |
+
+   **Valores de `<metodo>`:**
+   - `1`: Intercalação balanceada de vários caminhos com `2f` fitas.
+   - `2`: Intercalação balanceada de vários caminhos com `f+1` fitas.
+   - `3`: Quicksort externo.
+
+   **Valores de `<quantidade>`** (definidos no trabalho):`
+   - Valores entre `1` e `471705`
+
+   **Valores de `<situacao>`:**
+   - `1`: arquivo ordenado ascendentemente pelas notas.
+   - `2`: arquivo ordenado descendentemente pelas notas.
+   - `3`: arquivo desordenado aleatoriamente pelas notas.
+
+   **Exemplo de execução:**
+   ```bash
+   ./ordena 3 2000 3 -P
+   ```
 
 ### Outros atalhos disponíveis na raiz
 
