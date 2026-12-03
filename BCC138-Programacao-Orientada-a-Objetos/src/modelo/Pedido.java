@@ -11,7 +11,7 @@ public class Pedido {
     private StatusPedido status;
     private List<ItemCarrinho> compra;
     private boolean estoqueBaixado;
-
+    //Construtor inicializa o pedido com status inicial e cria uma cópia da lista de compras
     public Pedido(Cliente cliente, Pagamento formaPagamento, List<ItemCarrinho> compra) {
         if (compra == null || compra.isEmpty()) {
             throw new IllegalArgumentException("O pedido não pode ser criado vazio.");
@@ -42,14 +42,14 @@ public class Pedido {
     public List<ItemCarrinho> getCompra() {
         return new ArrayList<>(compra);
     }
-
+    //permite alterar a forma de pagamento apenas enquanto o pedido nao for confirmado/finalizado
     public void setFormaPagamento(Pagamento formaPagamento) throws OperacaoInvalidaException {
         if (this.status != StatusPedido.AGUARDANDO_PAGAMENTO) {
             throw new OperacaoInvalidaException("Não é possível alterar o pagamento após a conclusão.");
         }
         this.formaPagamento = formaPagamento;
     }
-
+    //verifica a disponibilidade de todos os itens antes de finalizar e retirar do estoque
     public void finalizar() throws EstoqueInsuficienteException, OperacaoInvalidaException {
         if (status != StatusPedido.AGUARDANDO_PAGAMENTO || estoqueBaixado) {
             throw new OperacaoInvalidaException("Pedido já finalizado ou inválido para finalização.");
@@ -68,21 +68,21 @@ public class Pedido {
         }
         this.estoqueBaixado = true;
     }
-
+    //avanca o status do pedido para CONFIRMADO apos o estoque ter sido reservado
     public void confirmarPagamento() throws OperacaoInvalidaException {
         if (status != StatusPedido.AGUARDANDO_PAGAMENTO || !estoqueBaixado) {
             throw new OperacaoInvalidaException("O pedido precisa estar finalizado e aguardando pagamento.");
         }
         this.status = StatusPedido.CONFIRMADO;
     }
-
+    //conclui o ciclo do pedido apos o pagamento ser confirmado
     public void concluirEntrega() throws OperacaoInvalidaException {
         if (status != StatusPedido.CONFIRMADO) {
             throw new OperacaoInvalidaException("Só é possível finalizar pedidos já confirmados.");
         }
         this.status = StatusPedido.FINALIZADO;
     }
-
+    //cancela o pedido se ele ainda nao foi finalizado e devolve o estoque
     public void cancelar() throws OperacaoInvalidaException {
         if (status == StatusPedido.CANCELADO) {
             throw new OperacaoInvalidaException("O pedido já está cancelado.");
@@ -106,14 +106,14 @@ public class Pedido {
     public double calcularFrete() {
         return Carrinho.somarFrete(compra);
     }
-
+    //calcula o valor final, aplicando as regras do pagamento escolhido
     public double calcularValorTotal() {
         if (formaPagamento != null) {
             return formaPagamento.calcularTotal();
         }
         return calcularSubTotal() + calcularFrete();
     }
-
+    //monta os detalhes do pedido
     public String gerarResumo() {
         StringBuilder sb = new StringBuilder();
         sb.append("=== RESUMO DO PEDIDO ===\n");

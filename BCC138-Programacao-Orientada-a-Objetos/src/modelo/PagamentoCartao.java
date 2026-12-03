@@ -28,7 +28,7 @@ public class PagamentoCartao extends Pagamento{
     public int getQuantidade(){
         return quantidade;
     }
-
+    //sobrescrita do calcularTotal: sem juros ate 3x e acrescimo de 2% por parcela a partir da 4
     @Override
     public double calcularTotal(){
         if(this.quantidade <= 3){

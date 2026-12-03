@@ -1,6 +1,7 @@
 package modelo;
 
 public enum StatusPedido{
+    //ciclos do pedido
     CANCELADO("Cancelado"),
     AGUARDANDO_PAGAMENTO("Aguardando Pagamento"),
     CONFIRMADO("Confirmado"),

@@ -18,8 +18,9 @@ public class ProdutoFisico extends Produto{
     public double getPeso(){
         return peso;
     }
-
+    //sobrescrita dos metodos da classe Pedido
     @Override
+    //analisa se há estoque suficiente para ser retirado, caso nao lança a excessao
     public void reduzirEstoque(int quantidade)throws EstoqueInsuficienteException{
          if(quantidade <= 0){
             throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
@@ -48,6 +49,7 @@ public class ProdutoFisico extends Produto{
         return 2.0 * peso * quantidade;
     
     }
+    //analisa o estoque disponivel e retorna se pode ser retirado ou nao
     @Override
     public boolean temEstoqueDisponivel(int quantidade){
         return quantidade > 0 && getEstoque() >= quantidade;

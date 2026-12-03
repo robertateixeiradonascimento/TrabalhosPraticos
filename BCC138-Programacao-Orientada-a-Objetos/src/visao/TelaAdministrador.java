@@ -23,14 +23,14 @@ public class TelaAdministrador extends JFrame {
     public TelaAdministrador(Loja loja) {
         this.loja = loja;
 
-        // Passo 1: Configurações da janela
+        //configurações da janela
         setTitle("Área do Administrador - Loja Virtual");
         setSize(800, 550);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // Passo 2: Barra superior (topo)
+        //barra superior (topo)
         JPanel topo = new JPanel(new BorderLayout());
         topo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -48,10 +48,10 @@ public class TelaAdministrador extends JFrame {
 
         add(topo, BorderLayout.NORTH);
 
-        // Passo 3: Painel de Abas
+        //painel de Abas
         JTabbedPane abas = new JTabbedPane();
 
-        // --- ABA 1: GERENCIAR PRODUTOS ---
+        //gerenciar as abas
         JPanel painelProdutos = new JPanel(new BorderLayout());
         modeloProdutos = new DefaultTableModel(new String[]{"Código", "Nome", "Categoria", "Preço (R$)", "Estoque", "Tipo"}, 0) {
             @Override
@@ -74,7 +74,7 @@ public class TelaAdministrador extends JFrame {
 
         abas.addTab("Produtos", painelProdutos);
 
-        // --- ABA 2: GERENCIAR PEDIDOS ---
+        //gerenciar pedidos
         JPanel painelPedidos = new JPanel(new BorderLayout());
         modeloPedidos = new DefaultTableModel(new String[]{"Nº", "Cliente", "Pagamento", "Status", "Total (R$)"}, 0) {
             @Override
@@ -95,7 +95,7 @@ public class TelaAdministrador extends JFrame {
 
         abas.addTab("Pedidos", painelPedidos);
 
-        // --- ABA 3: RELATÓRIOS ---
+        //fazer os relatorios
         JPanel painelRelatorios = new JPanel(new BorderLayout());
         areaRelatorio = new JTextArea();
         areaRelatorio.setEditable(false);
@@ -109,7 +109,7 @@ public class TelaAdministrador extends JFrame {
 
         add(abas, BorderLayout.CENTER);
 
-        // Passo 4: Eventos dos botões
+        //aplicar as ações dos botões
         btnCadastrarProd.addActionListener(e -> {
             String[] opcoes = {"Produto Físico", "Produto Digital"};
             int tipo = JOptionPane.showOptionDialog(
@@ -203,46 +203,46 @@ public class TelaAdministrador extends JFrame {
                 if (novoPrecoStr == null) return;
                 double novoPreco = Double.parseDouble(novoPrecoStr.replace(",", ".").trim());
 
-                // Produto digital tem estoque ilimitado: só o físico pergunta o estoque
-int novoEstoque = atual.getEstoque();
-if (atual instanceof ProdutoFisico) {
-    String novoEstoqueStr = JOptionPane.showInputDialog(this, "Novo estoque:", atual.getEstoque());
-    if (novoEstoqueStr == null) return;
-    novoEstoque = Integer.parseInt(novoEstoqueStr.trim());
-}
+            //produto digital tem estoque ilimitado, só o físico pergunta o estoque
+            int novoEstoque = atual.getEstoque();
+            if (atual instanceof ProdutoFisico) {
+                String novoEstoqueStr = JOptionPane.showInputDialog(this, "Novo estoque:", atual.getEstoque());
+                if (novoEstoqueStr == null) return;
+                novoEstoque = Integer.parseInt(novoEstoqueStr.trim());
+            }
 
-// Atributos específicos de cada tipo (downcasting para ler o valor atual)
-double novoPeso = 0.0;
-double novoTamanho = 0.0;
-String novoLink = null;
-if (atual instanceof ProdutoFisico) {
-    double pesoAtual = ((ProdutoFisico) atual).getPeso();
-    String pesoStr = JOptionPane.showInputDialog(this, "Novo peso (kg):", pesoAtual);
-    if (pesoStr == null) return;
-    novoPeso = Double.parseDouble(pesoStr.replace(",", ".").trim());
-} else if (atual instanceof ProdutoDigital) {
-    ProdutoDigital digital = (ProdutoDigital) atual;
-    String tamanhoStr = JOptionPane.showInputDialog(this, "Novo tamanho do arquivo (MB):", digital.getTamanho());
-    if (tamanhoStr == null) return;
-    novoTamanho = Double.parseDouble(tamanhoStr.replace(",", ".").trim());
+        //atributos específicos de cada tipo, precisa fazer downcasting
+        double novoPeso = 0.0;
+        double novoTamanho = 0.0;
+        String novoLink = null;
+        if (atual instanceof ProdutoFisico) {
+            double pesoAtual = ((ProdutoFisico) atual).getPeso();
+            String pesoStr = JOptionPane.showInputDialog(this, "Novo peso (kg):", pesoAtual);
+            if (pesoStr == null) return;
+            novoPeso = Double.parseDouble(pesoStr.replace(",", ".").trim());
+        } else if (atual instanceof ProdutoDigital) {
+            ProdutoDigital digital = (ProdutoDigital) atual;
+            String tamanhoStr = JOptionPane.showInputDialog(this, "Novo tamanho do arquivo (MB):", digital.getTamanho());
+            if (tamanhoStr == null) return;
+            novoTamanho = Double.parseDouble(tamanhoStr.replace(",", ".").trim());
 
-    novoLink = JOptionPane.showInputDialog(this, "Novo link para download:", digital.getLink());
-    if (novoLink == null) return;
-}
+            novoLink = JOptionPane.showInputDialog(this, "Novo link para download:", digital.getLink());
+            if (novoLink == null) return;
+        }
 
-// Depois de coletar todos os dados, aplica as alterações
-loja.alterarProduto(codigo, novoNome, novaDescricao, novaCategoria, novoPreco, novoEstoque);
-if (atual instanceof ProdutoFisico) {
-    loja.alterarProdutoFisico(codigo, novoPeso);
-} else if (atual instanceof ProdutoDigital) {
-    loja.alterarProdutoDigital(codigo, novoTamanho, novoLink);
-}
+                //depois de coletar todos os dados, aplica as alterações
+                loja.alterarProduto(codigo, novoNome, novaDescricao, novaCategoria, novoPreco, novoEstoque);
+                if (atual instanceof ProdutoFisico) {
+                    loja.alterarProdutoFisico(codigo, novoPeso);
+                } else if (atual instanceof ProdutoDigital) {
+                    loja.alterarProdutoDigital(codigo, novoTamanho, novoLink);
+                }
 
 
                 atualizarTabelaProdutos();
                 gerarRelatorio();
                 JOptionPane.showMessageDialog(this, "Produto alterado com sucesso!");
-            } catch (NumberFormatException ex) {
+                            } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Preço ou estoque inválido.", "Erro de Formato", JOptionPane.ERROR_MESSAGE);
             } catch (AutenticacaoException | DadosInvalidosException ex) {
                 JOptionPane.showMessageDialog(this, ex.getMessage(), "Erro ao Alterar", JOptionPane.ERROR_MESSAGE);
@@ -327,7 +327,7 @@ if (atual instanceof ProdutoFisico) {
 
         btnGerarRelatorio.addActionListener(e -> gerarRelatorio());
 
-        // Passo 5: Carga inicial das tabelas e do relatório
+        //carga inicial das tabelas e do relatório
         atualizarTabelaProdutos();
         atualizarTabelaPedidos();
         gerarRelatorio();

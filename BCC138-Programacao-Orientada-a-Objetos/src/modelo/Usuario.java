@@ -42,7 +42,7 @@ public abstract class Usuario{
     public boolean autenticacao(String email, String senha){
         return (login.equals(email) && this.senha.equals(senha));
     }
-
+    //metodo que sera implementados nas classes que herdam de Usuario
     public abstract String getTipoPerfil();
 
 }

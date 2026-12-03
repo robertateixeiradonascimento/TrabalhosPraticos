@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import excecoes.DadosInvalidosException;
 
 public class Cliente extends Usuario{
+    //atributos de cliente
     private String cpf;
     private String endereco;
     private List<Pedido> pedidos;
@@ -12,6 +13,7 @@ public class Cliente extends Usuario{
 
     public Cliente(int id, String nomeCompleto, String login, String senha, String cpf,
     String endereco){
+        //passando para o construtor da classe Usuario
         super(id, nomeCompleto, login, senha);
         this.cpf = cpf;
         this.endereco = endereco;

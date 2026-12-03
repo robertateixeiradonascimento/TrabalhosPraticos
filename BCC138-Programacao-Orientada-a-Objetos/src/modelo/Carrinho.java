@@ -10,7 +10,7 @@ public class Carrinho{
     public Carrinho(){
         this.carrinho = new ArrayList<>();
     }
-
+    //metodo para retornar o item se ele ja esta na lista ou null caso contrario
     private ItemCarrinho buscarItem(int codigo){
         for(ItemCarrinho item : carrinho){
             if(item.getProduto().getCodigo() == codigo){
@@ -19,7 +19,7 @@ public class Carrinho{
         }
         return null;
     }
-
+    //adiciona se ainda nao estiver na lista, e atualiza a quantidade se ja estive rna lista
     public void adicionarItem(Produto produto, int quantidade) throws EstoqueInsuficienteException{
         if(produto == null || quantidade <= 0){
             return;
@@ -44,7 +44,7 @@ public class Carrinho{
     public double calcularSubTotal(){
         return somarSubTotal(carrinho);
     }
-
+    //calcula quanto fica o produto com base na quantidade adicionada, de todos os item presentes na lista
     public static double somarSubTotal(List<ItemCarrinho> carrinho){
         double sub = 0.0;
         for(ItemCarrinho i : carrinho){
@@ -57,7 +57,8 @@ public class Carrinho{
        return somarFrete(carrinho);
     }
 
-     public static double somarFrete(List<ItemCarrinho> carrinho){
+    //soma o frete tendo em vista que o fixo so e acrescido uma vez
+    public static double somarFrete(List<ItemCarrinho> carrinho){
         if(somarSubTotal(carrinho) >= 300.0 || carrinho.isEmpty()){
             return 0.0;
         }
@@ -90,7 +91,7 @@ public class Carrinho{
             carrinho.remove(item);
         }
     }
-
+    //altera a quantidade de um produto na lista
     public void alterarQuantidade(int codigo, int novaQuantidade) throws EstoqueInsuficienteException{
         if(novaQuantidade <= 0){
             removerItem(codigo);
@@ -105,6 +106,5 @@ public class Carrinho{
             item.setQuantidade(novaQuantidade);
         }
     }
-
 
 }

@@ -42,7 +42,7 @@ public class Loja {
 
     private void carregarDadosIniciais() {
         try {
-            // ---------- Usuários ----------
+            //usuarios cadastrados
             Administrador administrador = new Administrador(1001, "Administrador Robs", "robs@gmail", "1227");
             Cliente c1 = new Cliente(110, "Roberta Linda", "roberta21@gmail", "1313", "112343", "Rua de brilhantes");
             Cliente c2 = new Cliente(1010, "Rope", "rpg@gmail", "0706", "121212", "Rua dos nerds");
@@ -52,7 +52,7 @@ public class Loja {
             this.usuarios.add(c2);
             this.usuarios.add(c3);
 
-            // ---------- Produtos físicos (código, nome, descrição, categoria, preço, estoque, peso em kg) ----------
+            //produtos físicos (código, nome, descrição, categoria, preço, estoque, peso em kg)
             ProdutoFisico broche  = new ProdutoFisico(132, "Broche", "Azul e roxo", "Acessórios", 15.0, 100, 1);
             ProdutoFisico caneca  = new ProdutoFisico(133, "Caneca", "Caneca de cerâmica 300ml", "Casa", 35.0, 20, 0.4);
             ProdutoFisico fone    = new ProdutoFisico(134, "Fone de ouvido", "Fone com fio e microfone", "Eletrônicos", 120.0, 8, 0.3);
@@ -62,8 +62,8 @@ public class Loja {
             this.produtos.add(fone);
             this.produtos.add(mochila);
 
-            // ---------- Produtos digitais (código, nome, descrição, categoria, preço, estoque, tamanho em MB, link) ----------
-            // Estoque 999999 é só um valor interno: o digital tem estoque ilimitado
+            //produtos digitais (código, nome, descrição, categoria, preço, estoque, tamanho em MB, link)
+            //estoque 999999 serve só como um valor interno, o digital tem estoque ilimitado
             ProdutoDigital ebook  = new ProdutoDigital(201, "E-book", "A Hora da Estrela", "Livros", 28.90, 999999, 5.2, "https://loja.exemplo/ebook-filosofia");
             ProdutoDigital curso  = new ProdutoDigital(202, "Curso de POO", "Videoaulas de orientação a objetos", "Cursos", 199.90, 999999, 850.0, "https://loja.exemplo/curso-poo");
             ProdutoDigital papeis = new ProdutoDigital(203, "Pacote de wallpapers", "Imagens para Plano de tela", "Arte", 9.90, 999999, 120.5, "https://loja.exemplo/wallpapers");
@@ -71,7 +71,7 @@ public class Loja {
             this.produtos.add(curso);
             this.produtos.add(papeis);
 
-            // ---------- Pedidos já registrados (um de cada situação e forma de pagamento) ----------
+            // pedidos já registrados
             // 1) Pix, finalizado: 2 broches (com frete)
             c1.getCarrinho().adicionarItem(broche, 2);
             registrarPedidoInicial(c1, "pix", 0, StatusPedido.FINALIZADO);
@@ -112,11 +112,11 @@ public class Loja {
             pagamento = new PagamentoBoleto(base);
         }
 
-        // Nasce sempre em AGUARDANDO_PAGAMENTO e reserva o estoque
+        //nasce sempre em AGUARDANDO_PAGAMENTO e reserva o estoque
         Pedido pedido = new Pedido(cliente, pagamento, carrinho.getItemCarrinho());
         pedido.finalizar();
 
-        // Avança o estado passo a passo conforme o status inicial desejado
+        //avança o estado passo a passo conforme o status inicial desejado
         if (status == StatusPedido.CONFIRMADO) {
             pedido.confirmarPagamento();
         } else if (status == StatusPedido.FINALIZADO) {
@@ -245,7 +245,7 @@ public class Loja {
         if (novoTamanho <= 0 || novoLink == null || novoLink.isBlank()) {
             throw new DadosInvalidosException("Tamanho ou link inválido.");
         }
-        ProdutoDigital digital = (ProdutoDigital) p; // downcasting
+        ProdutoDigital digital = (ProdutoDigital) p; //downcasting
         digital.setTamanho(novoTamanho);
         digital.setLink(novoLink);
     }
@@ -265,9 +265,9 @@ public class Loja {
                 pagamento,
                 cliente.getCarrinho().getItemCarrinho()
             );
-            novoPedido.finalizar(); // Verifica e baixa o estoque
+            novoPedido.finalizar(); //verifica e baixa o estoque
 
-            // Se não for boleto (Pix ou Cartão), o pagamento já é confirmado na hora
+            //se não for boleto, o pagamento já é confirmado na hora
             if (!(pagamento instanceof PagamentoBoleto)) {
                 novoPedido.confirmarPagamento();
             }
@@ -329,7 +329,7 @@ public class Loja {
         }
 
         try {
-            pedido.cancelar(); // Já valida se está CANCELADO ou FINALIZADO e devolve o estoque se necessário
+            pedido.cancelar(); //já valida se está CANCELADO ou FINALIZADO e devolve o estoque se necessário
         } catch (OperacaoInvalidaException e) {
             throw new DadosInvalidosException(e.getMessage());
         }

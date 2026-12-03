@@ -10,6 +10,7 @@ import modelo.Usuario;
 
 public class TelaLogin extends JFrame {
     private Loja loja;
+    //configuracoes basicas
     private JTextField campoLogin;
     private JPasswordField campoSenha;
     private JButton botaoEntrar;
@@ -41,7 +42,7 @@ public class TelaLogin extends JFrame {
 
         add(painel);
 
-        // Passo 3: Evento do botão Entrar
+        //aplicacao do botão Entrar
         botaoEntrar.addActionListener(e -> {
             String login = campoLogin.getText();
             String senha = new String(campoSenha.getPassword());
@@ -61,7 +62,7 @@ public class TelaLogin extends JFrame {
             }
         });
 
-        // Passo 4: Evento provisório do botão Cadastrar-se
+        //aplicacao provisório do botão Cadastrar-se
        botaoCadastrar.addActionListener(e -> {
             new TelaCadastroCliente(loja).setVisible(true);
         });

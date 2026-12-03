@@ -63,7 +63,7 @@ public abstract class Produto{
     public void reporEstoque(int quantidade){
         this.estoque += quantidade;
     }
-
+    //metodos implementados nas classes que herdam de Pedido
     public abstract double calcularFrete(int quantidade);
     public abstract boolean temEstoqueDisponivel(int quantidade);
 }

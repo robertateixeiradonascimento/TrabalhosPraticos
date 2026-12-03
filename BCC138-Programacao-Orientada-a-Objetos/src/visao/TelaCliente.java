@@ -23,11 +23,11 @@ public class TelaCliente extends JFrame {
     private Loja loja;
     private Cliente clienteLogado;
 
-    // Componentes da Aba 1 (Catálogo)
+    //componentes dos itens
     private DefaultTableModel modeloCatalogo;
     private JTable tabelaCatalogo;
 
-    // Componentes da Aba 2 (Carrinho)
+    //componentes da carrinho
     private DefaultTableModel modeloCarrinho;
     private JTable tabelaCarrinho;
     private JLabel labelSubTotal;
@@ -36,7 +36,7 @@ public class TelaCliente extends JFrame {
     private JComboBox<String> comboPagamento;
     private JComboBox<Integer> comboParcelas;
 
-    // Componentes da Aba 3 (Meus Pedidos)
+    //componentes do meu pedido
     private DefaultTableModel modeloMeusPedidos;
     private JTable tabelaMeusPedidos;
 
@@ -44,14 +44,13 @@ public class TelaCliente extends JFrame {
         this.loja = loja;
         this.clienteLogado = (Cliente) loja.getUsuarioAtual();
 
-        // 1. Configurações básicas da janela
+        //configurações básicas da janela
         setTitle("Área do Cliente - Loja Virtual");
         setSize(850, 580);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // 2. Barra superior (topo)
         JPanel topo = new JPanel(new BorderLayout());
         topo.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -60,7 +59,7 @@ public class TelaCliente extends JFrame {
 
         JButton botaoSair = new JButton("Sair");
         topo.add(botaoSair, BorderLayout.EAST);
-
+       
         botaoSair.addActionListener(e -> {
             loja.setUsuarioAtual(null);
             new TelaLogin(loja).setVisible(true);
@@ -69,10 +68,9 @@ public class TelaCliente extends JFrame {
 
         add(topo, BorderLayout.NORTH);
 
-        // 3. Painel de Abas
         JTabbedPane abas = new JTabbedPane();
 
-        // --- ABA 1: CATÁLOGO DE PRODUTOS ---
+        //aba de catalogo de produtos
         JPanel painelCatalogo = new JPanel(new BorderLayout());
         modeloCatalogo = new DefaultTableModel(new String[]{"Código", "Nome", "Descrição", "Categoria", "Preço (R$)", "Estoque", "Detalhes"}, 0) {
             @Override
@@ -90,7 +88,7 @@ public class TelaCliente extends JFrame {
 
         abas.addTab("Catálogo", painelCatalogo);
 
-        // --- ABA 2: MEU CARRINHO ---
+        //aba meu carrinho
         JPanel painelCarrinho = new JPanel(new BorderLayout());
         modeloCarrinho = new DefaultTableModel(new String[]{"Código", "Produto", "Preço Unit. (R$)", "Qtd", "Subtotal (R$)"}, 0) {
             @Override
@@ -135,7 +133,7 @@ public class TelaCliente extends JFrame {
 
         abas.addTab("Carrinho", painelCarrinho);
 
-        // --- ABA 3: MEUS PEDIDOS ---
+        //aba do meu pedido
         JPanel painelPedidos = new JPanel(new BorderLayout());
         modeloMeusPedidos = new DefaultTableModel(new String[]{"Nº", "Pagamento", "Status", "Total (R$)"}, 0) {
             @Override
@@ -157,7 +155,7 @@ public class TelaCliente extends JFrame {
 
         add(abas, BorderLayout.CENTER);
 
-        // 4. Eventos dos botões e seletores
+        //botoes, seletores e suas aplicacoes
         btnAdicionarCarrinho.addActionListener(e -> {
             int linha = tabelaCatalogo.getSelectedRow();
             if (linha == -1) {
@@ -295,7 +293,7 @@ public class TelaCliente extends JFrame {
             }
         });
 
-        // 5. Carga inicial das tabelas
+        //carregar tabelas iniciais
         atualizarTabelaCatalogo();
         atualizarTabelaCarrinho();
         atualizarTabelaMeusPedidos();
