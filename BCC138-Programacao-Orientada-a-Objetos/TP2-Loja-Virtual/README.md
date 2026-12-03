@@ -13,16 +13,16 @@ Tem permissão para cadastrar, alterar e remover produtos, além de gerenciar o 
 
 | ID | Nome Completo | Login | Senha |
 | :--- | :--- | :--- | :--- |
-| `1001` | Administrador Robs | `robs@gmail` | `1227` |
+| `1001` | Ada Lovelace | `Ada@gmail.com` | `1843` |
 
 ### Clientes
 Podem navegar pelo catálogo, gerenciar o carrinho de compras, escolher formas de pagamento (Pix, Cartão de Crédito ou Boleto), finalizar pedidos e cancelar compras pendentes.
 
 | ID | Nome Completo | Login | Senha | CPF | Endereço |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `110` | Roberta Linda | `roberta21@gmail` | `1313` | `112343` | Rua de brilhantes |
-| `1010` | Rope | `rpg@gmail` | `0706` | `121212` | Rua dos nerds |
-| `1011` | Ana Souza | `ana@gmail` | `4321` | `343434` | Rua das Flores, 45 |
+| `110` | Roberta Nascimento | `roberta21@gmail.com` | `1313` | `112343` | Rua Oswaldo Cruz, 19 |
+| `1010` | Carol Shaw | `Shaw@gmail.com` | `1970` | `121212` | Rua River Raid, 3 |
+| `1011` | Hedy Lamarr | `Hedy@gmail.com` | `1914` | `343434` | Rua Salto de Frêquencia, 41 |
 
 ---
 

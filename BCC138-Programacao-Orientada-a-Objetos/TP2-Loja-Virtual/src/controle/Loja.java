@@ -43,10 +43,10 @@ public class Loja {
     private void carregarDadosIniciais() {
         try {
             //usuarios cadastrados
-            Administrador administrador = new Administrador(1001, "Administrador Robs", "robs@gmail", "1227");
-            Cliente c1 = new Cliente(110, "Roberta Linda", "roberta21@gmail", "1313", "112343", "Rua de brilhantes");
-            Cliente c2 = new Cliente(1010, "Rope", "rpg@gmail", "0706", "121212", "Rua dos nerds");
-            Cliente c3 = new Cliente(1011, "Ana Souza", "ana@gmail", "4321", "343434", "Rua das Flores, 45");
+            Administrador administrador = new Administrador(1001, "Ada Lovelace", "Ada@gmail.com", "1843");
+            Cliente c1 = new Cliente(110, "Roberta Nascimento", "roberta21@gmail.com", "1313", "112343", "Rua Oswaldo Cruz, 19");
+            Cliente c2 = new Cliente(1010, "Carol Shaw", "Shaw@gmail.com", "1970", "121212", "Rua River Raid, 3");
+            Cliente c3 = new Cliente(1011, "Hedy Lamarr", "Hedy@gmail.com", "1914", "343434", "Rua Salto de Frêquencia, 41");
             this.usuarios.add(administrador);
             this.usuarios.add(c1);
             this.usuarios.add(c2);

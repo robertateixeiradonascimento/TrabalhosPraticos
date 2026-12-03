@@ -1,18 +1,14 @@
-
 JAVAC = javac
-JAVA = java
+JAVA  = java
 
-SRC = src
-BIN = bin
-EXEC = tp_exec
+SRC   = src
+BIN   = bin
+EXEC  = tp_exec
+MAIN  = Main
 
 FLAGS = -encoding UTF-8 -d $(BIN)
 
-FONTES = $(wildcard $(SRC)/excecoes/*.java \
-                     $(SRC)/modelo/*.java \
-                     $(SRC)/controle/*.java \
-                     $(SRC)/visao/*.java \
-                     $(SRC)/*.java)
+FONTES = $(shell find $(SRC) -name "*.java")
 
 .PHONY: all compilar run clean
 
@@ -24,11 +20,11 @@ compilar:
 	@echo "Compilacao concluida!"
 
 $(EXEC): compilar
-	@printf '#!/bin/sh\nDIR="$$(cd "$$(dirname "$$0")" && pwd)"\nexec $(JAVA) -cp "$$DIR/$(BIN)" Main "$$@"\n' > $(EXEC)
+	@printf '#!/bin/sh\nDIR="$$(cd "$$(dirname "$$0")" && pwd)"\nexec $(JAVA) -cp "$$DIR/$(BIN)" $(MAIN) "$$@"\n' > $(EXEC)
 	@chmod +x $(EXEC)
 
-run: $(EXEC)
-	@./$(EXEC)
+run: compilar
+	@$(JAVA) -cp $(BIN) $(MAIN)
 
 clean:
 	@rm -rf $(BIN) $(EXEC)
