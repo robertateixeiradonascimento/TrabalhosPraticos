@@ -56,15 +56,43 @@ Para demonstrar todos os estados possíveis de um pedido logo na abertura do sis
 
 ## 4. Arquitetura e Regras de Negócio
 
-O projeto está organizado em quatro pacotes principais:
+Os códigos-fonte estão localizados no diretório **`src/`**, organizados em quatro pacotes principais:
 
-* **`modelo`:** Entidades e regras centrais (`Usuario`, `Cliente`, `Administrador`, `Produto`, `ProdutoFisico`, `ProdutoDigital`, `Carrinho`, `ItemCarrinho`, `Pagamento`, `PagamentoPix`, `PagamentoCartao`, `PagamentoBoleto`, `Pedido` e `StatusPedido`).
-* **`controle`:** Classe `Loja`, responsável por centralizar os dados em memória, autenticar usuários, validar permissões e coordenar as operações entre a interface e o modelo.
-* **`excecoes`:** Exceções personalizadas (`AutenticacaoException`, `DadosInvalidosException`, `EstoqueInsuficienteException`, `ParcelasInvalidasException` e `OperacaoInvalidaException`).
-* **`visao`:** Telas gráficas desenvolvidas em Swing (`TelaLogin`, `TelaCadastroCliente`, `TelaCliente` e `TelaAdministrador`).
+- **`modelo`:** Entidades e regras centrais (`Usuario`, `Cliente`, `Administrador`, `Produto`, `ProdutoFisico`, `ProdutoDigital`, `Carrinho`, `ItemCarrinho`, `Pagamento`, `PagamentoPix`, `PagamentoCartao`, `PagamentoBoleto`, `Pedido` e `StatusPedido`).
+- **`controle`:** Classe `Loja`, responsável por centralizar os dados em memória, autenticar usuários, validar permissões e coordenar as operações entre a interface e o modelo.
+- **`excecoes`:** Exceções personalizadas (`AutenticacaoException`, `DadosInvalidosException`, `EstoqueInsuficienteException`, `ParcelasInvalidasException` e `OperacaoInvalidaException`).
+- **`visao`:** Telas gráficas desenvolvidas em Swing (`TelaLogin`, `TelaCadastroCliente`, `TelaCliente` e `TelaAdministrador`).
 
 ### Destaques Técnicos
-* **Máquina de Estados do Pedido:** Um pedido sempre nasce em `AGUARDANDO_PAGAMENTO` e reserva o estoque apenas uma vez (`estoqueBaixado`). Pagamentos via Pix e Cartão avançam imediatamente para `CONFIRMADO`, enquanto Boletos aguardam confirmação do administrador. Pedidos `FINALIZADO` ou `CANCELADO` não podem ser alterados nem cancelados novamente, evitando inconsistências no estoque.
-* **Polimorfismo e Regras de Cálculo:** O frete é calculado considerando apenas itens do tipo `ProdutoFisico` (com isenção automática para compras a partir de R$ 300,00), e o valor final varia conforme a subclasse de `Pagamento` selecionada (desconto no Pix, parcelamento no Cartão).
+- **Máquina de Estados do Pedido:** Um pedido sempre nasce em `AGUARDANDO_PAGAMENTO` e reserva o estoque apenas uma vez (`estoqueBaixado`). Pagamentos via Pix e Cartão avançam imediatamente para `CONFIRMADO`, enquanto Boletos aguardam confirmação do administrador. Pedidos `FINALIZADO` ou `CANCELADO` não podem ser alterados nem cancelados novamente, evitando inconsistências no estoque.
+- **Polimorfismo e Regras de Cálculo:** O frete é calculado considerando apenas itens do tipo `ProdutoFisico` (com isenção automática para compras a partir de R$ 300,00), e o valor final varia conforme a subclasse de `Pagamento` selecionada (desconto no Pix, parcelamento no Cartão).
 
 ---
+
+## 5. Como Compilar e Executar
+
+### 1. Executando dentro da pasta do trabalho
+Acesse o diretório do projeto (`BCC138-Programacao-Orientada-a-Objetos`), compile os arquivos de `src/` com `make` e execute o lançador gerado (`tp_exec`):
+
+```bash
+cd BCC138-Programacao-Orientada-a-Objetos
+make
+./tp_exec
+```
+
+*(Caso prefira compilar e rodar manualmente sem o `Makefile`, utilize `javac -encoding UTF-8 -d bin src/excecoes/*.java src/modelo/*.java src/controle/*.java src/visao/*.java src/Main.java` seguido de `java -cp bin Main`.)*
+
+### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
+Caso já tenha compilado os projetos na raiz com `make`, também é possível abrir a interface gráfica diretamente usando o atalho do `Makefile` mestre:
+
+```bash
+make run-bcc138
+```
+
+### 3. Comandos auxiliares (`Makefile` local)
+
+| Comando | Descrição |
+| :--- | :--- |
+| `make` | Compila os arquivos `.java` de `src/` para `bin/` e gera o executável `tp_exec` |
+| `make run` | Compila (se necessário) e executa `./tp_exec` |
+| `make clean` | Remove a pasta `bin/` e o executável `tp_exec` |
