@@ -22,7 +22,7 @@ A modelagem orientada a objetos organiza as entidades através de relações de 
 
 ## 🏗️ Arquitetura e Modularização
 
-O projeto separa estritamente a declaração de interfaces (`.h`) e suas respectivas implementações (`.cpp`), utilizando `std::vector`, `std::string` e gerenciamento explícito de memória via destrutores:
+O projeto separa estritamente a declaração de interfaces (`.h`) e suas respectivas implementações (`.cpp`), utilizando `vector`, `string` e gerenciamento explícito de memória via destrutores:
 
 - **`Unidade.h` / `Unidade.cpp`**: Classe base das tropas, armazenando `poderAtaque`, `destruicoes` e o método `somaDestruicao()`.
 - **`Infantaria.h` / `Infantaria.cpp`**: Subclasse de `Unidade` com atributos `forca` e `velocidade`.

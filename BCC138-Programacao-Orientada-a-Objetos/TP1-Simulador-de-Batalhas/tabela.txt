@@ -2,9 +2,9 @@
 Tabela de posições - Guerra das Fronteiras
 
 Batalhas:
-  Exército Vermelho 245 x 239 Exército Azul
-  Exército Azul 242 x 233 Exército Vermelho
+  Exército Vermelho 250 x 240 Exército Azul
+  Exército Azul 233 x 255 Exército Vermelho
 
 Classificação:
-  1º Exército Vermelho (3 pts) - Vitórias: 1, Empates: 0, Derrotas: 1.
-  2º Exército Azul (3 pts) - Vitórias: 1, Empates: 0, Derrotas: 1.
+  1º Exército Vermelho (6 pts) - Vitórias: 2, Empates: 0, Derrotas: 0.
+  2º Exército Azul (0 pts) - Vitórias: 0, Empates: 0, Derrotas: 2.
