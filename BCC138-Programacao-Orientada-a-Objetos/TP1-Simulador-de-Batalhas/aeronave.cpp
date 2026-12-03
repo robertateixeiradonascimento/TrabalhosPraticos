@@ -1,6 +1,8 @@
 #include "aeronave.h"
 #include "aleatorio.h"
 
+using namespace std;
+
 Aeronave::Aeronave() : manobrabilidade(0), alcance(0) {
     sortearAtributos();
 }
@@ -15,6 +17,6 @@ int Aeronave::getPoderAtaque() const {
     return ((poderAtaque * 5) + (manobrabilidade * 3) + (alcance * 2)) / 10;
 }
 
-std::string Aeronave::getTipo() const {
+string Aeronave::getTipo() const {
     return "Aeronave";
 }

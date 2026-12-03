@@ -20,16 +20,16 @@ public:
              Exercito* exercitoB, Date dataIda, Date dataVolta);
     ~Campanha();
 
-    // Classe dona de ponteiros: cópia proibida
+    //classe dona de ponteiros: cópia proibida
     Campanha(const Campanha&) = delete;
     Campanha& operator=(const Campanha&) = delete;
 
     void simularBatalhas();
 
-    // Escreve a tabela em qualquer saída (std::cout ou um arquivo)
+    //escreve a tabela em qualquer saída
     void gerarTabelaDePosicoes(std::ostream& saida) const;
 
-    // Atalho que cria o arquivo e grava a tabela; retorna false se falhar
+    //atalho que cria o arquivo e grava a tabela
     bool salvarTabelaEmArquivo(const std::string& caminho) const;
 
     void mostrarUnidadeMaisDestrutiva() const;

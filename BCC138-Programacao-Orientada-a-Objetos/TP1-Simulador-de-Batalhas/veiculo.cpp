@@ -1,6 +1,8 @@
 #include "veiculo.h"
 #include "aleatorio.h"
 
+using namespace std;
+
 Veiculo::Veiculo() : blindagem(0), potenciaDeFogo(0) {
     sortearAtributos();
 }
@@ -15,6 +17,6 @@ int Veiculo::getPoderAtaque() const {
     return ((poderAtaque * 5) + (blindagem * 4) + (potenciaDeFogo * 1)) / 10;
 }
 
-std::string Veiculo::getTipo() const {
+string Veiculo::getTipo() const {
     return "Veiculo";
 }

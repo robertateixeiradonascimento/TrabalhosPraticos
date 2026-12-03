@@ -4,6 +4,8 @@
 #include <string>
 #include "unidade.h"
 
+using namespace std;
+
 class Infantaria : public Unidade {
 private:
     int forca;
@@ -13,7 +15,7 @@ public:
     Infantaria();
 
     int getPoderAtaque() const override;
-    std::string getTipo() const override;
+    string getTipo() const override;
     void sortearAtributos() override;
 };
 

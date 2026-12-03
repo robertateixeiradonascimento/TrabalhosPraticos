@@ -1,5 +1,7 @@
 #include "unidade.h"
 
+using namespace std;
+
 Unidade::Unidade() : poderAtaque(0), destruicoes(0) {}
 
 Unidade::~Unidade() {}

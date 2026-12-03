@@ -1,9 +1,11 @@
 #include "aleatorio.h"
 #include <random>
 
+using namespace std;
+
 int sortear(int min, int max) {
-    // O gerador é criado uma única vez e semeado por um dispositivo aleatório
-    static std::mt19937 gerador{std::random_device{}()};
-    std::uniform_int_distribution<int> distribuicao(min, max);
+    //o gerador é criado uma única vez e semeado por um dispositivo aleatório
+    static mt19937 gerador{random_device{}()};
+    uniform_int_distribution<int> distribuicao(min, max);
     return distribuicao(gerador);
 }

@@ -2,16 +2,22 @@
 #include <algorithm>
 #include <vector>
 
-// Lista de inicialização: constrói o Date diretamente com o valor recebido
+using namespace std;
+
+//lista de inicialização: constrói o Date diretamente com o valor recebido
 Batalha::Batalha(Date data, Exercito* exercitoA, Exercito* exercitoB)
     : data(data), exercitoA(exercitoA), exercitoB(exercitoB),
       resultadoA(0), resultadoB(0) {}
 
-// Sorteia de novo os atributos de cada unidade do exército A
-// e soma os poderes de ataque para obter o resultado do ataque
+//sorteia de novo os atributos de cada unidade do exército A
+//e soma os poderes de ataque para obter o resultado do ataque
 void Batalha::ataqueExercitoA() {
     resultadoA = 0;
-    const std::vector<Unidade*>& unidades = exercitoA->getUnidades();
+    if (exercitoA == nullptr) {
+        return;
+    }
+
+    const vector<Unidade*>& unidades = exercitoA->getUnidades();
 
     for (Unidade* unidade : unidades) {
         unidade->sortearAtributos();
@@ -19,10 +25,14 @@ void Batalha::ataqueExercitoA() {
     }
 }
 
-// Mesmo procedimento para o exército B
+//mesmo procedimento para o exército B
 void Batalha::ataqueExercitoB() {
     resultadoB = 0;
-    const std::vector<Unidade*>& unidades = exercitoB->getUnidades();
+    if (exercitoB == nullptr) {
+        return;
+    }
+
+    const vector<Unidade*>& unidades = exercitoB->getUnidades();
 
     for (Unidade* unidade : unidades) {
         unidade->sortearAtributos();
@@ -30,9 +40,13 @@ void Batalha::ataqueExercitoB() {
     }
 }
 
-// Executa os dois ataques e atualiza o histórico dos exércitos.
-// Vence quem tiver a maior soma de poderes de ataque.
+//executa os dois ataques e atualiza o histórico dos exércitos.
+//vence quem tiver a maior soma de poderes de ataque.
 void Batalha::simularBatalha() {
+    if (exercitoA == nullptr || exercitoB == nullptr) {
+        return;
+    }
+
     ataqueExercitoA();
     ataqueExercitoB();
 
@@ -50,22 +64,33 @@ void Batalha::simularBatalha() {
     }
 }
 
-// Formato: [data] Nome A 0 x 0 Nome B
-std::string Batalha::getResultado() const {
-    return "[" + data.formatarData() + "] " + exercitoA->getNome() + " " +
-           std::to_string(resultadoA) + " x " + std::to_string(resultadoB) +
-           " " + exercitoB->getNome();
+// Formato exato do enunciado: Nome do Exército A 0 x 0 Nome do Exército B
+string Batalha::getResultado() const {
+    if (exercitoA == nullptr || exercitoB == nullptr) {
+        return "";
+    }
+
+    return exercitoA->getNome() + " " + to_string(resultadoA) +
+           " x " + to_string(resultadoB) + " " + exercitoB->getNome();
 }
 
-// Regra de destruição adotada: a unidade de maior poder de ataque
-// do exército vencedor é quem ganha a destruição da batalha.
+Date Batalha::getData() const {
+    return data;
+}
+
+//regra de destruição adotada: a unidade de maior poder de ataque
+//do exército vencedor é quem ganha a destruição da batalha.
 void Batalha::registrarDestruicao(Exercito* exercito) {
-    const std::vector<Unidade*>& unidades = exercito->getUnidades();
+    if (exercito == nullptr) {
+        return;
+    }
+
+    const vector<Unidade*>& unidades = exercito->getUnidades();
     if (unidades.empty()) {
         return;
     }
 
-    auto maisForte = std::max_element(
+    auto maisForte = max_element(
         unidades.begin(), unidades.end(),
         [](const Unidade* a, const Unidade* b) {
             return a->getPoderAtaque() < b->getPoderAtaque();

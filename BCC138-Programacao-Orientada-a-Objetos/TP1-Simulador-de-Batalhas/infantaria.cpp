@@ -1,7 +1,9 @@
 #include "infantaria.h"
 #include "aleatorio.h"
 
-// Sorteia os atributos já na criação da unidade
+using namespace std;
+
+//sorteia os atributos já na criação da unidade
 Infantaria::Infantaria() : forca(0), velocidade(0) {
     sortearAtributos();
 }
@@ -16,6 +18,6 @@ int Infantaria::getPoderAtaque() const {
     return ((poderAtaque * 5) + (forca * 3) + (velocidade * 2)) / 10;
 }
 
-std::string Infantaria::getTipo() const {
+string Infantaria::getTipo() const {
     return "Infantaria";
 }

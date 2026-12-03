@@ -2,8 +2,8 @@
 #define DATE_H
 
 #include <string>
+using namespace std;
 
-// Representa uma data simples (dia/mês/ano)
 class Date {
 private:
     int dia;
@@ -12,7 +12,7 @@ private:
 
 public:
     Date(int dia, int mes, int ano);
-    std::string formatarData() const;
+    string formatarData() const;
 };
 
 #endif

@@ -5,20 +5,22 @@
 #include <vector>
 #include "unidade.h"
 
+using namespace std;
+
 class Exercito {
 private:
-    std::string nome;
-    std::vector<Unidade*> unidades;
+    string nome;
+    vector<Unidade*> unidades;
     int vitorias;
     int derrotas;
     int empates;
 
 public:
-    explicit Exercito(const std::string& nome);
+    explicit Exercito(const string& nome);
     ~Exercito();
 
-    // Como a classe é dona de ponteiros, a cópia é proibida
-    // (evitaria dois exércitos dando delete nas mesmas unidades)
+    //como a classe é dona de ponteiros, a cópia é proibida
+    //(evitaria dois exércitos dando delete nas mesmas unidades)
     Exercito(const Exercito&) = delete;
     Exercito& operator=(const Exercito&) = delete;
 
@@ -29,10 +31,10 @@ public:
     void somaDerrota();
     void somaEmpate();
 
-    std::string getNome() const;
-    std::string getResultados() const;
+    string getNome() const;
+    string getResultados() const;
     int getPontos() const;   // 3 por vitória, 1 por empate
-    const std::vector<Unidade*>& getUnidades() const;
+    const vector<Unidade*>& getUnidades() const;
 };
 
 #endif

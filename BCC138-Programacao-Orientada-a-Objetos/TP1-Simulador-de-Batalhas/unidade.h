@@ -3,18 +3,19 @@
 
 #include <string>
 
+using namespace std;
+
 class Unidade {
 protected:
-    int poderAtaque;   // atributo base, sorteado por cada subclasse
-    int destruicoes;   // quantidade de destruições acumuladas
-
+    int poderAtaque;   
+    int destruicoes;   
 public:
     Unidade();
     virtual ~Unidade();
 
-    // Métodos puros: tornam a classe abstrata e obrigam as filhas a implementá-los
+    //métodos puros: implemenatdos nas classes filhas
     virtual int getPoderAtaque() const = 0;
-    virtual std::string getTipo() const = 0;
+    virtual string getTipo() const = 0;
     virtual void sortearAtributos() = 0;
 
     void somaDestruicao();

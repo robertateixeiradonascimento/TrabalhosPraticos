@@ -5,16 +5,17 @@
 #include "date.h"
 #include "exercito.h"
 
+using namespace std;
+
 
 class Batalha {
 private:
     Date data;
     Exercito* exercitoA;
     Exercito* exercitoB;
-    int resultadoA;   // soma dos poderes de ataque do exército A
-    int resultadoB;   // soma dos poderes de ataque do exército B
+    int resultadoA;  
+    int resultadoB;  
 
-    // Dá uma destruição à unidade mais forte do exército vencedor
     void registrarDestruicao(Exercito* exercito);
 
 public:
@@ -24,7 +25,8 @@ public:
     void ataqueExercitoB();
     void simularBatalha();
 
-    std::string getResultado() const;
+    string getResultado() const;
+    Date getData() const;
 };
 
 #endif
