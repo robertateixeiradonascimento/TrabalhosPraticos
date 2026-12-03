@@ -58,9 +58,10 @@ Acesse o diretório do projeto, compile com `make` (utilizando `g++` sem *warnin
 cd BCC138-Programacao-Orientada-a-Objetos/TP1-Simulador-de-Batalhas
 make
 ./tp_exec
+```
 
 ### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
-Caso já tenha compilado os projetos na raiz com `make`, também é possível abrir a interface gráfica diretamente usando o atalho do `Makefile` mestre:
+Caso já tenha compilado os projetos na raiz com `make`, também é possível executar o simulador diretamente usando o atalho do `Makefile` mestre:
 
 ```bash
 make run-bcc138-tp1
