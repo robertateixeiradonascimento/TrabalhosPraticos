@@ -10,7 +10,7 @@ int main() {
     int resultado;
     char expressao[T];
     char expressaoComEspaco[T];
-    printf("Digite a Quantidade de Expressões:  ");
+    printf("Digite a quantidade de Expressões: ");
     scanf("%d", &n);
     getchar();
     printf("Digite as %d expressões: \n", n);
@@ -44,6 +44,7 @@ int main() {
         }
        destroiExpr(&raiz);
     }
+    printf("\nResultado:\n");
     for(int i = 0; i < n; i++){
         printf("%s\n", respostas[i]);
     }

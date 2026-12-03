@@ -37,12 +37,12 @@ O projeto segue o encapsulamento estrito de TAD em C, dividindo interface, imple
 ## 🚀 Como Compilar e Executar
 
 ### 1. Executando dentro da pasta do trabalho
-Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`):
+Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`), podendo digitar as expressões diretamente no terminal ou redirecionar um arquivo de entrada via `stdin`:
 
 ```bash
 cd BCC202-Estrutura-de-Dados-I/TP3-Arvore-de-Expressao-Aritmetica
 make
-./tp_exec
+./tp_exec < entrada.txt
 ```
 
 ### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
@@ -60,3 +60,28 @@ make run-bcc202-tp3
 | `make run` | Compila (se necessário) e executa `./tp_exec` |
 | `make valgrind` | Executa o programa sob o Valgrind para verificar vazamentos de memória |
 | `make clean` | Remove os arquivos objeto (`.o`) e o executável `tp_exec` |
+
+---
+
+## 📥 Exemplo de Execução
+
+A entrada padrão (`stdin`) recebe um inteiro $N$ indicando a quantidade de expressões a serem avaliadas, seguido de $N$ linhas contendo cada expressão aritmética (suportando `+`, `-`, `*`, `/`, parênteses e números negativos):
+
+**Entrada (`stdin`):**
+```text
+5
+2+3*4
+(2+3)*4
+2/(4-(2+2))
+4/2-5*2
+-3+7
+```
+
+**Saída esperada:**
+```text
+14
+20
+Erro: divisao por zero.
+-8
+4
+```

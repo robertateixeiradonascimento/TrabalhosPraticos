@@ -4,6 +4,7 @@
 
 int main() {
     int num_processos;
+    printf("Digite o numero de processos: ");
     if (scanf("%d", &num_processos) != 1)
      return 0;
     

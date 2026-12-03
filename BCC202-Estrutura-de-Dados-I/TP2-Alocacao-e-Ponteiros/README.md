@@ -38,12 +38,12 @@ O projeto segue a separação entre especificação de interface e implementaç�
 ## 🚀 Como Compilar e Executar
 
 ### 1. Executando dentro da pasta do trabalho
-Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`):
+Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`), podendo redirecionar um arquivo de entrada via `stdin`:
 
 ```bash
 cd BCC202-Estrutura-de-Dados-I/TP2-Alocacao-e-Ponteiros
 make
-./tp_exec
+./tp_exec < entrada.txt
 ```
 
 ### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
@@ -61,3 +61,28 @@ make run-bcc202-tp2
 | `make run` | Compila (se necessário) e executa `./tp_exec` |
 | `make valgrind` | Executa o programa sob o Valgrind para verificar vazamentos de memória |
 | `make clean` | Remove os arquivos objeto (`.o`) e o executável `tp_exec` |
+
+---
+
+## 📥 Exemplo de Execução
+
+A entrada padrão (`stdin`) recebe um inteiro $N$ indicando a quantidade de processos, seguido de $N$ linhas contendo os três valores `A D Tam` (instante de alocação, instante de desalocação e tamanho ocupado):
+
+**Entrada (`stdin`):**
+```text
+5
+1 10 10
+3 6 5
+4 5 9
+12 12 7
+5 11 9
+```
+
+**Saída esperada:**
+```text
+Processo 0 alocado na posição 0
+Processo 1 alocado na posição 10
+Processo 2 alocado na posição 15
+Processo 3 alocado na posição 10
+Processo 4 alocado na posição 22
+```

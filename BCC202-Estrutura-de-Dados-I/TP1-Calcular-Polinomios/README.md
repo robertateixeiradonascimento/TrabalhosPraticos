@@ -41,12 +41,12 @@ O projeto segue o padrão de encapsulamento de TAD com separação estrita entre
 ## 🚀 Como Compilar e Executar
 
 ### 1. Executando dentro da pasta do trabalho
-Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`):
+Acesse o diretório do projeto, compile com `make` e execute o binário gerado (`tp_exec`), podendo redirecionar um arquivo de entrada via `stdin`:
 
 ```bash
 cd BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios
 make
-./tp_exec
+./tp_exec < entrada.txt
 ```
 
 ### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
@@ -63,3 +63,50 @@ make run-bcc202-tp1
 | `make` | Compila os arquivos `.c` e gera o executável `tp_exec` |
 | `make run` | Compila (se necessário) e executa `./tp_exec` |
 | `make clean` | Remove os arquivos objeto (`.o`) e o executável `tp_exec` |
+
+---
+
+## 📥 Exemplo de Execução
+
+A entrada padrão (`stdin`) recebe conjuntos de teste contendo a quantidade de termos $N$, seguida de $N$ pares `coeficiente expoente` ($A$ e $E$) e do intervalo de análise $[a, b]$:
+
+### Caso de Teste 1 — $P(x) = 3x^3 - 6x^2 + x - 3$ no intervalo $[0.0, 1.5]$
+
+**Entrada (`stdin`):**
+```text
+4
+3 3
+-6 2
+1 1
+-3 0
+0.0 1.5
+```
+
+**Saída esperada:**
+```text
+Polinomio: 3.00x^3-6.00x^2+1.00x-3.00
+Derivada: 9.00x^2-12.00x+1.00
+Intervalos de crescimento: [1.30, 1.50]
+Intervalos de decrescimento: [0.10, 1.20]
+Pontos de transicao: [0.00, 0.10] [1.20, 1.30]
+```
+
+### Caso de Teste 2 — $P(x) = x^2 - 2x + 1$ no intervalo $[0.5, 1.5]$
+
+**Entrada (`stdin`):**
+```text
+3
+1 2
+-2 1
+1 0
+0.5 1.5
+```
+
+**Saída esperada:**
+```text
+Polinomio: 1.00x^2-2.00x+1.00
+Derivada: 2.00x-2.00
+Intervalos de crescimento: [1.00, 1.50]
+Intervalos de decrescimento: [0.50, 1.00]
+Pontos de transicao: [1.00, 1.00]
+```
