@@ -37,3 +37,14 @@ O projeto segue o padrão de encapsulamento de TAD com separação estrita entre
 | `analisarPolinomio` | Percorre **recursivamente** o intervalo $[a, b]$ com passo `0.1`, identificando intervalos de crescimento, decrescimento e pontos de transição. |
 
 ---
+
+## 🛠️ Como Compilar e Executar
+
+### Opção 1: Compilando pela raiz do repositório (`TrabalhosPraticos`)
+
+A partir da raiz do projeto, você pode utilizar o **Makefile Mestre** para compilar todos os trabalhos de uma vez e depois acessar a pasta do TP1:
+
+```bash
+make
+cd BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios
+```
