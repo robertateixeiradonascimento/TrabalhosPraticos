@@ -56,11 +56,6 @@ make
 
 *(Nota: certifique-se de que o arquivo `PROVAO.TXT` esteja presente no diretório de execução antes de rodar o programa.)*
 
-### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)
-Caso já tenha compilado os projetos na raiz com `make`, também é possível rodar o teste padrão diretamente pelo `Makefile` mestre:
-
-```bash
-make run-bcc203-tp2
 ```
 
 ### Parâmetros da Linha de Comando

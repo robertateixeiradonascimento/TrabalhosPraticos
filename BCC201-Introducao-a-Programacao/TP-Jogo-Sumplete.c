@@ -482,7 +482,7 @@ int buscarPosicao(Sumplete *j) {
     return -1;
 }
 
-void exibirRanking(Sumplete *j){
+void exibirRanking(void){
     char nome[TAM];
     double tempo;
     FILE *arquivo ;
@@ -538,7 +538,6 @@ int main(){
               j.removidoouadicionado[L-1][C-1] = 1;
               tabuleiro(&j);
             }
-            // Adicionado a verificação de vitória ao adicionar
             vitoria = verificaVitoria(&j);
             if(vitoria == 1){
                 gettimeofday(&fim, 0);
@@ -582,7 +581,7 @@ int main(){
             gettimeofday(&inicio, 0);
             break;
         case 5:
-            exibirRanking(&j);
+            exibirRanking();
             break;
         case 6:
             if(sscanf(j.entrada, "%s %s", j.comando, nomearquivo)!= 2){

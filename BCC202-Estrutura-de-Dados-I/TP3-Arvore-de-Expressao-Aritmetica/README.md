@@ -42,7 +42,7 @@ Acesse o diretório do projeto, compile com `make` e execute o binário gerado (
 ```bash
 cd BCC202-Estrutura-de-Dados-I/TP3-Arvore-de-Expressao-Aritmetica
 make
-./tp_exec < entrada.txt
+./tp_exec
 ```
 
 ### 2. Executando pela raiz do repositório (`TrabalhosPraticos`)

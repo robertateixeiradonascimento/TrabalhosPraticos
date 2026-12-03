@@ -55,13 +55,27 @@ O repositório conta com um **`Makefile` mestre** na raiz que automatiza a compi
    make run-bcc202-tp3
    ```
 
-   ### Outros atalhos disponíveis na raiz
+4. **BCC203 (TP2 - Ordenação Externa):** este projeto deve ser compilado e executado manualmente, pois depende de um arquivo de entrada específico:
+   ```bash
+   cd BCC203-Estruturas-de-DadosII/TP2-Ordenacao-Externa
+   make
+   ./ordena <metodo> <quantidade> <situacao> [-P]
+   ```
 
-| Comando | Ação |
-| :--- | :--- |
-| `make run-bcc138` | Executa a Loja Virtual em Java (BCC138) |
-| `make run-bcc201` | Executa o Jogo Sumplete (BCC201) |
-| `make run-bcc202-tp1` | Executa a Calculadora de Polinômios (BCC202 - TP1) |
-| `make run-bcc202-tp2` | Executa Alocação Dinâmica e Memória (BCC202 - TP2) |
+   | Parâmetro      | Descrição                                           |
+   | :------------- | :-------------------------------------------------- |
+   | `<metodo>`     | Método de ordenação a ser utilizado                 |
+   | `<quantidade>` | Quantidade de registros a serem processados         |
+   | `<situacao>`   | Situação dos dados de entrada                       |
+   | `[-P]`         | (Opcional) Imprime o resultado ordenado             |
+
+### Outros atalhos disponíveis na raiz
+
+| Comando               | Ação                                                |
+| :-------------------- | :-------------------------------------------------- |
+| `make run-bcc138`     | Executa a Loja Virtual em Java (BCC138)             |
+| `make run-bcc201`     | Executa o Jogo Sumplete (BCC201)                    |
+| `make run-bcc202-tp1` | Executa a Calculadora de Polinômios (BCC202 - TP1)  |
+| `make run-bcc202-tp2` | Executa Alocação Dinâmica e Memória (BCC202 - TP2)  |
 | `make run-bcc202-tp3` | Executa a Árvore de Expressão Aritmética (BCC202 - TP3) |
-| `make clean` | Remove todos os binários e arquivos objeto gerados |
+| `make clean`          | Remove todos os binários e arquivos objeto gerados  |
