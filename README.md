@@ -6,58 +6,40 @@ Repositório dedicado ao armazenamento e organização dos Trabalhos Práticos (
 
 ## 📚 Estrutura das Disciplinas
 
+### 🔹 BCC138 - Programação Orientada a Objetos
+Desenvolvimento de software aplicando os pilares do paradigma orientado a objetos em Java (herança, classes abstratas, polimorfismo, encapsulamento, coleções, downcasting, tratamento de exceções e interface gráfica).
+- **TP2 - Sistema de E-commerce em Java**: Loja virtual com interface gráfica em Java Swing, autenticação por perfis (Administrador e Cliente), gerenciamento de catálogo (produtos físicos e digitais com regras próprias de frete e estoque), carrinho de compras, múltiplas formas de pagamento (Pix, Cartão de Crédito e Boleto) e controle completo do ciclo de vida e cancelamento de pedidos.
+
 ### 🔹 BCC201 - Introdução à Programação
 Projetos e exercícios introdutórios focados na construção de lógica de programação e algoritmos básicos.
-* **TP - Jogo Sumplete**: Implementação do jogo de lógica Sumplete em C, com alocação dinâmica de memória, manipulação de matrizes e persistência de dados.
+- **TP - Jogo Sumplete**: Implementação do jogo de lógica Sumplete em C, com alocação dinâmica de memória, manipulação de matrizes e persistência de dados.
 
 ### 🔹 BCC202 - Estruturas de Dados I
 Estudo e implementação de estruturas de dados lineares e não-lineares, alocação dinâmica de memória e manipulação de ponteiros em C.
-* **TP1 - Calculadora de Polinômios**: Operações e manipulação de expressões polinomiais.
-* **TP2 - Alocação Dinâmica e Memória**: Exercícios práticos de gestão de memória e ponteiros.
-* **TP3 - Árvore de Expressão Aritmética**: Construção e avaliação de expressões matemáticas através de árvores binárias.
+- **TP1 - Calculadora de Polinômios**: Operações e manipulação de expressões polinomiais.
+- **TP2 - Alocação Dinâmica e Memória**: Exercícios práticos de gestão de memória e ponteiros.
+- **TP3 - Árvore de Expressão Aritmética**: Construção e avaliação de expressões matemáticas através de árvores binárias.
 
 ### 🔹 BCC203 - Estruturas de Dados II
 Algoritmos de ordenação em memória secundária, pesquisa externa e árvores de busca balanceadas.
-* **TP - External Quicksort**: Algoritmo de ordenação externa Quicksort em C com suporte a ordenações ascendente, descendente e aleatória.
-
-
+- **TP1 - Pesquisa Externa**: Métodos de acesso indexado, árvores B / B* e análise de desempenho em memória secundária.
+- **TP2 - Ordenação Externa**: Implementação e análise comparativa em C entre Intercalação Balanceada de Vários Caminhos (`2f` e `f+1` fitas com seleção por substituição) e Quicksort Externo.
 
 ---
 
 ## 🛠️ Tecnologias e Ferramentas
 
-* **Linguagens:** C, C++, Java
-* **Compiladores & Ferramentas:** GCC, GHC / GHCup, Makefiles, Valgrind
-* **Ambiente de Desenvolvimento:** Visual Studio Code, Windows Subsystem for Linux (WSL Ubuntu), Git & GitHub
+- **Linguagens:** C, C++, Java
+- **Compiladores & Ferramentas:** GCC, JDK / Java Swing, GHC / GHCup, Makefiles, Valgrind
+- **Ambiente de Desenvolvimento:** Visual Studio Code, Windows Subsystem for Linux (WSL Ubuntu), Git & GitHub
 
 ---
 
-## 🚀 Como Executar os Projetos
+## 🚀 Como Acessar os Projetos
 
-O repositório conta com um **Makefile mestre** na pasta raiz que automatiza a compilação de todos os trabalhos práticos de forma simples.
+Cada diretório possui suas próprias instruções de compilação (`Makefile` para projetos em C/C++ ou comandos `javac`/`java` para projetos em Java) e um arquivo de documentação detalhando os parâmetros e passos de execução.
 
 1. **Clonar o repositório:**
    ```bash
-   git clone https://github.com/robertateixeiradonascimento/TrabalhosPraticos.git
+   git clone [https://github.com/robertateixeiradonascimento/TrabalhosPraticos.git](https://github.com/robertateixeiradonascimento/TrabalhosPraticos.git)
    cd TrabalhosPraticos
-   ```
-
-2. **Compilar tudo com o comando `make`:**
-   ```bash
-   make
-   ```
-
-3. **Escolher a pasta do projeto que você quer testar e entrar nela:**
-   ```bash
-   cd BCC202-Estrutura-de-Dados-I/TP3-Arvore-de-Expressao-Aritmetica
-   ```
-
-4. **Executar o programa:**
-   ```bash
-   ./tp_exec
-   ```
-
-5. **(Opcional) Caso deseje apagar os executáveis e arquivos `.o` gerados:**
-   ```bash
-   make clean
-   ```

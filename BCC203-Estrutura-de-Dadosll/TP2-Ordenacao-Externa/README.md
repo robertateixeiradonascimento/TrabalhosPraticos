@@ -43,3 +43,18 @@ Os experimentos operam sobre a base de dados real do **Provão (2003)** contendo
 
 ---
 
+
+===========================================================
+# COMO COMPILAR:
+#   make          -> Compila os arquivos .c e gera o executavel "ordena"
+#
+# COMO EXECUTAR:
+#   ./ordena <metodo> <quantidade> <situacao> [-P]
+#     <metodo>    : 1 (Intercalacao 2f) | 2 (Intercalacao f+1) | 3 (Quicksort Ext.)
+#     <quantidade>: 1 a 471705 registros
+#     <situacao>  : 1 (Ascendente) | 2 (Descendente) | 3 (Aleatorio)
+#     [-P]        : (Opcional) Imprime registros antes e depois da ordenacao
+#
+#   Exemplo: ./ordena 1 2000 3
+#   Ou rode: make run (executa um teste padrao: ./ordena 1 100 3 -P)
+
