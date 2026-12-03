@@ -86,7 +86,7 @@ make
 Caso já tenha compilado os projetos na raiz com `make`, também é possível abrir a interface gráfica diretamente usando o atalho do `Makefile` mestre:
 
 ```bash
-make run-bcc138
+make run-bcc138-tp2
 ```
 
 ### 3. Comandos auxiliares (`Makefile` local)

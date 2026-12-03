@@ -7,7 +7,8 @@ Repositório dedicado ao armazenamento e organização dos Trabalhos Práticos (
 ## 📚 Estrutura das Disciplinas
 
 ### 🔹 BCC138 - Programação Orientada a Objetos
-Desenvolvimento de software aplicando os pilares do paradigma orientado a objetos em Java (herança, classes abstratas, polimorfismo, encapsulamento, coleções, downcasting, tratamento de exceções e interface gráfica).
+Desenvolvimento de software aplicando os pilares do paradigma orientado a objetos em C++ e Java (abstração, herança, classes abstratas, polimorfismo, encapsulamento, coleções, downcasting, tratamento de exceções e interface gráfica).
+- **TP1 - Simulador de Batalhas**: Protótipo de jogo de simulação de estratégia de guerra em C++ com STL, estruturado com hierarquia de unidades (`Infantaria`, `Veiculo`, `Aeronave`), gerenciamento de exércitos, confrontos de ida e volta, tabela de classificação e ranking de destruições.
 - **TP2 - Sistema de E-commerce em Java**: Loja virtual com interface gráfica em Java Swing, autenticação por perfis (Administrador e Cliente), gerenciamento de catálogo (produtos físicos e digitais com regras próprias de frete e estoque), carrinho de compras, múltiplas formas de pagamento (Pix, Cartão de Crédito e Boleto) e controle completo do ciclo de vida e cancelamento de pedidos.
 
 ### 🔹 BCC201 - Introdução à Programação
@@ -76,7 +77,7 @@ O repositório conta com um **`Makefile` mestre** na raiz que automatiza a compi
    - `2`: Intercalação balanceada de vários caminhos com `f+1` fitas.
    - `3`: Quicksort externo.
 
-   **Valores de `<quantidade>`** (definidos no trabalho):`
+   **Valores de `<quantidade>`** (definidos no trabalho):
    - Valores entre `1` e `471705`
 
    **Valores de `<situacao>`:**
@@ -91,11 +92,12 @@ O repositório conta com um **`Makefile` mestre** na raiz que automatiza a compi
 
 ### Outros atalhos disponíveis na raiz
 
-| Comando               | Ação                                                |
-| :-------------------- | :-------------------------------------------------- |
-| `make run-bcc138`     | Executa a Loja Virtual em Java (BCC138)             |
-| `make run-bcc201`     | Executa o Jogo Sumplete (BCC201)                    |
-| `make run-bcc202-tp1` | Executa a Calculadora de Polinômios (BCC202 - TP1)  |
-| `make run-bcc202-tp2` | Executa Alocação Dinâmica e Memória (BCC202 - TP2)  |
-| `make run-bcc202-tp3` | Executa a Árvore de Expressão Aritmética (BCC202 - TP3) |
-| `make clean`          | Remove todos os binários e arquivos objeto gerados  |
+| Comando                | Ação                                                    |
+| :--------------------- | :------------------------------------------------------ |
+| `make run-bcc138-tp1`  | Executa o Simulador de Batalhas em C++ (BCC138 - TP1)   |
+| `make run-bcc138-tp2`  | Executa a Loja Virtual em Java (BCC138 - TP2)           |
+| `make run-bcc201`      | Executa o Jogo Sumplete (BCC201)                        |
+| `make run-bcc202-tp1`  | Executa a Calculadora de Polinômios (BCC202 - TP1)      |
+| `make run-bcc202-tp2`  | Executa Alocação Dinâmica e Memória (BCC202 - TP2)      |
+| `make run-bcc202-tp3`  | Executa a Árvore de Expressão Aritmética (BCC202 - TP3) |
+| `make clean`           | Remove todos os binários e arquivos objeto gerados      |

@@ -1,0 +1,10 @@
+
+Tabela de posições - Guerra das Fronteiras
+
+Batalhas:
+  [15/10/2026] Exército Vermelho 220 x 207 Exército Azul
+  [22/10/2026] Exército Azul 222 x 213 Exército Vermelho
+
+Classificação:
+  1º Exército Vermelho (3 pts) - Vitórias: 1, Empates: 0, Derrotas: 1.
+  2º Exército Azul (3 pts) - Vitórias: 1, Empates: 0, Derrotas: 1.

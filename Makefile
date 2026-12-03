@@ -1,7 +1,8 @@
 
 # Makefile Mestre - TrabalhosPraticos UFOP
 
-SUBDIRS = BCC138-Programacao-Orientada-a-Objetos \
+SUBDIRS = BCC138-Programacao-Orientada-a-Objetos/TP2-Loja-Virtual \
+          BCC138-Programacao-Orientada-a-Objetos/TP1-Simulador-de-Batalhas \
           BCC201-Introducao-a-Programacao \
           BCC202-Estrutura-de-Dados-I/TP1-Calcular-Polinomios \
           BCC202-Estrutura-de-Dados-I/TP2-Alocacao-e-Ponteiros \
@@ -10,7 +11,7 @@ SUBDIRS = BCC138-Programacao-Orientada-a-Objetos \
 
 MAKEFLAGS += --no-print-directory
 
-.PHONY: all clean cleanall-bcc203 run-bcc138 run-bcc201 \
+.PHONY: all clean cleanall-bcc203 run-bcc138-tp1 run-bcc138-tp2 run-bcc201 \
         run-bcc202-tp1 run-bcc202-tp2 run-bcc202-tp3
 
 all:
@@ -21,8 +22,11 @@ all:
 		fi \
 	done
 
-run-bcc138:
-	@$(MAKE) -C BCC138-Programacao-Orientada-a-Objetos run
+run-bcc138-tp2:
+	@$(MAKE) -C BCC138-Programacao-Orientada-a-Objetos/TP2-Loja-Virtual run
+
+run-bcc138-tp1:
+	@$(MAKE) -C BCC138-Programacao-Orientada-a-Objetos/TP1-Simulador-de-Batalhas run
 
 run-bcc201:
 	@$(MAKE) -C BCC201-Introducao-a-Programacao run
